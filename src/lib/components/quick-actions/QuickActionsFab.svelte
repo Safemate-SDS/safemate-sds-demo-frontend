@@ -10,6 +10,7 @@
     X,
     type LucideIcon,
   } from "@lucide/svelte";
+  import { onMount } from "svelte";
   import { fade, fly } from "svelte/transition";
   import { t } from "#lib/i18n/index.svelte.ts";
   import { appState } from "#lib/state/app.svelte.ts";
@@ -22,6 +23,16 @@
     Icon: LucideIcon;
     primary?: boolean;
   }
+
+  interface FabPosition {
+    x: number;
+    y: number;
+  }
+
+  const FAB_SIZE = 56;
+  const EDGE_MARGIN = 16;
+  const DRAG_THRESHOLD = 5;
+  const FAB_POS_KEY = "safemate-fab-pos";
 
   const standardActions: QuickAction[] = [
     {
@@ -54,16 +65,32 @@
   let scrollHidden = $state(false);
   let keyboardOpen = $state(false);
   let firstHint = $state(false);
+  let hasInteracted = $state(false);
+  let isDesktop = $state(true);
+  let isDragging = $state(false);
+  let dragPos = $state<FabPosition | null>(null);
+  let viewportWidth = $state(1280);
+  let viewportHeight = $state(800);
 
   let triggerEl = $state<HTMLButtonElement | null>(null);
   let desktopMenuEl = $state<HTMLElement | null>(null);
   let mobileSheetEl = $state<HTMLElement | null>(null);
   let lastScroll = 0;
+  let suppressNextClick = false;
 
   const pathname = $derived(page.url.pathname);
   const formOpen = $derived(pathname === "/community/report");
   const overlayOpen = $derived(pathname.startsWith("/analysis/") || pathname.startsWith("/result/"));
   const hidden = $derived(formOpen || overlayOpen || keyboardOpen || scrollHidden);
+  const idleAnimated = $derived(!hasInteracted && !open && !isDragging && !hidden);
+
+  const openDown = $derived(isDesktop && dragPos !== null && dragPos.y < viewportHeight / 2);
+  const openRight = $derived(isDesktop && dragPos !== null && dragPos.x < viewportWidth / 2);
+  const rootStyle = $derived(
+    isDesktop && dragPos !== null
+      ? `left: ${dragPos.x}px; top: ${dragPos.y}px; right: auto; bottom: auto; width: ${FAB_SIZE}px; height: ${FAB_SIZE}px;`
+      : undefined,
+  );
 
   const actions = $derived.by(() => {
     let order: QuickAction[] = standardActions.map((a) => ({ ...a }));
@@ -87,43 +114,69 @@
     return order;
   });
 
-  // Show first-visit pulse & hint once per session
-  $effect(() => {
-    if (!browser) return;
+  function clampPos(x: number, y: number): FabPosition {
+    const maxX = Math.max(EDGE_MARGIN, window.innerWidth - FAB_SIZE - EDGE_MARGIN);
+    const maxY = Math.max(EDGE_MARGIN, window.innerHeight - FAB_SIZE - EDGE_MARGIN);
+    return {
+      x: Math.min(Math.max(EDGE_MARGIN, Math.round(x)), maxX),
+      y: Math.min(Math.max(EDGE_MARGIN, Math.round(y)), maxY),
+    };
+  }
+
+  function saveDragPos(pos: FabPosition | null) {
+    if (!browser || !pos) return;
     try {
-      if (!sessionStorage.getItem("safemate-fab-seen")) {
-        sessionStorage.setItem("safemate-fab-seen", "true");
-        firstHint = true;
-        const timer = setTimeout(() => {
-          firstHint = false;
-        }, 5000);
-        return () => clearTimeout(timer);
+      sessionStorage.setItem(FAB_POS_KEY, JSON.stringify(pos));
+    } catch {
+      // Ignore storage errors.
+    }
+  }
+
+  onMount(() => {
+    const syncViewport = () => {
+      viewportWidth = window.innerWidth;
+      viewportHeight = window.innerHeight;
+      isDesktop = window.innerWidth > 760;
+      if (isDesktop && dragPos) {
+        const clamped = clampPos(dragPos.x, dragPos.y);
+        if (clamped.x !== dragPos.x || clamped.y !== dragPos.y) {
+          dragPos = clamped;
+        }
+      }
+    };
+
+    try {
+      const saved = sessionStorage.getItem(FAB_POS_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved) as { x?: unknown; y?: unknown };
+        if (typeof parsed.x === "number" && typeof parsed.y === "number") {
+          dragPos = clampPos(parsed.x, parsed.y);
+        }
       }
     } catch {
       // Ignore storage errors.
     }
-  });
+    syncViewport();
 
-  // Close menu on route change
-  $effect(() => {
-    pathname;
-    open = false;
-  });
+    let hintTimer: ReturnType<typeof setTimeout> | undefined;
+    try {
+      if (!sessionStorage.getItem("safemate-fab-seen")) {
+        sessionStorage.setItem("safemate-fab-seen", "true");
+        firstHint = true;
+        hintTimer = setTimeout(() => {
+          firstHint = false;
+        }, 5000);
+      }
+    } catch {
+      // Ignore storage errors.
+    }
 
-  // Detect virtual keyboard on mobile
-  $effect(() => {
-    if (!browser || !window.visualViewport) return;
     const viewport = window.visualViewport;
     const checkKeyboard = () => {
+      if (!viewport) return;
       keyboardOpen = window.innerHeight - viewport.height > 150;
     };
-    viewport.addEventListener("resize", checkKeyboard);
-    return () => viewport.removeEventListener("resize", checkKeyboard);
-  });
 
-  // Hide FAB while scrolling down on mobile
-  $effect(() => {
-    if (!browser) return;
     const onScroll = () => {
       if (window.innerWidth > 760 || open) {
         scrollHidden = false;
@@ -133,19 +186,14 @@
       scrollHidden = next > lastScroll && next > 90;
       lastScroll = next;
     };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  });
 
-  // Global keyboard shortcuts ("N" to open on desktop, Escape to close)
-  $effect(() => {
-    if (!browser) return;
     const onKey = (event: KeyboardEvent) => {
       const target = event.target as HTMLElement | null;
       const isTyping =
         target && (/INPUT|TEXTAREA|SELECT/.test(target.tagName) || target.isContentEditable);
       if (event.key.toLowerCase() === "n" && !isTyping && window.innerWidth > 760 && !hidden) {
         event.preventDefault();
+        hasInteracted = true;
         open = true;
       }
       if (event.key === "Escape" && open) {
@@ -153,8 +201,25 @@
         close(true);
       }
     };
+
+    window.addEventListener("resize", syncViewport);
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    viewport?.addEventListener("resize", checkKeyboard);
+
+    return () => {
+      if (hintTimer) clearTimeout(hintTimer);
+      window.removeEventListener("resize", syncViewport);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKey);
+      viewport?.removeEventListener("resize", checkKeyboard);
+    };
+  });
+
+  // Close menu on route change
+  $effect(() => {
+    pathname;
+    open = false;
   });
 
   // Focus first menu item when opened
@@ -167,6 +232,59 @@
     }, 20);
     return () => clearTimeout(timer);
   });
+
+  function handlePointerDown(event: PointerEvent) {
+    if (!browser || !isDesktop || window.innerWidth <= 760) return;
+    if (event.button !== 0 || !triggerEl) return;
+
+    const rect = triggerEl.getBoundingClientRect();
+    const base = dragPos ?? clampPos(rect.left, rect.top);
+    const startClientX = event.clientX;
+    const startClientY = event.clientY;
+    let moved = false;
+
+    const onPointerMove = (moveEvent: PointerEvent) => {
+      const dx = moveEvent.clientX - startClientX;
+      const dy = moveEvent.clientY - startClientY;
+      if (!moved && Math.hypot(dx, dy) > DRAG_THRESHOLD) {
+        moved = true;
+        isDragging = true;
+        hasInteracted = true;
+        if (open) open = false;
+      }
+      if (moved) {
+        dragPos = clampPos(base.x + dx, base.y + dy);
+      }
+    };
+
+    const onPointerEnd = () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerup", onPointerEnd);
+      window.removeEventListener("pointercancel", onPointerEnd);
+      if (moved) {
+        suppressNextClick = true;
+        isDragging = false;
+        saveDragPos(dragPos);
+        setTimeout(() => {
+          suppressNextClick = false;
+        }, 0);
+      }
+    };
+
+    window.addEventListener("pointermove", onPointerMove);
+    window.addEventListener("pointerup", onPointerEnd);
+    window.addEventListener("pointercancel", onPointerEnd);
+  }
+
+  function handleTriggerClick(event: MouseEvent) {
+    if (suppressNextClick) {
+      event.preventDefault();
+      suppressNextClick = false;
+      return;
+    }
+    hasInteracted = true;
+    open = !open;
+  }
 
   function close(restoreFocus = true) {
     open = false;
@@ -212,7 +330,16 @@
     ></button>
   {/if}
 
-  <div class="fab-root" class:hidden class:open>
+  <div
+    class="fab-root"
+    class:hidden
+    class:open
+    class:dragging={isDragging}
+    class:custom-pos={isDesktop && dragPos !== null}
+    class:open-down={openDown}
+    class:open-right={openRight}
+    style={rootStyle}
+  >
     {#if open}
       <section
         bind:this={desktopMenuEl}
@@ -220,7 +347,7 @@
         role="menu"
         tabindex="-1"
         onkeydown={trapKeys}
-        transition:fly={{ y: 10, duration: 170 }}
+        transition:fly={{ y: openDown ? -10 : 10, duration: 170 }}
       >
         <div class="quick-context">{t("quickActions.title")}</div>
         {#each actions as action, index (action.id)}
@@ -296,10 +423,11 @@
       bind:this={triggerEl}
       type="button"
       class="fab-button"
-      class:first-visit={firstHint}
+      class:idle-animated={idleAnimated}
       aria-label={t("quickActions.title")}
       aria-expanded={open}
-      onclick={() => (open = !open)}
+      onpointerdown={handlePointerDown}
+      onclick={handleTriggerClick}
     >
       <Plus size={26} />
     </button>

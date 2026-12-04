@@ -229,6 +229,15 @@ html[data-theme="light"] {
     transform: translateY(12px) scale(0.75);
   }
 }
+@keyframes fab-idle-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.04);
+  }
+}
 @keyframes fab-pulse {
   0%,
   100% {
@@ -2367,6 +2376,9 @@ html[data-theme="light"] .background-result-toast {
     opacity 0.2s,
     transform 0.2s;
 }
+.fab-root.dragging {
+  transition: none;
+}
 .fab-root.hidden {
   opacity: 0;
   pointer-events: none;
@@ -2383,11 +2395,22 @@ html[data-theme="light"] .background-result-toast {
   border: 1px solid rgba(103, 232, 249, 0.75);
   border-radius: 50%;
   box-shadow: 0 10px 34px rgba(34, 211, 238, 0.35);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
   transition:
     transform 0.2s,
     background 0.2s,
     box-shadow 0.2s;
   animation: fab-enter 0.24s ease;
+}
+.fab-root.dragging .fab-button {
+  cursor: grabbing;
+}
+.fab-root.dragging .fab-tooltip,
+.fab-root.dragging .fab-first-hint {
+  opacity: 0;
+  pointer-events: none;
 }
 .fab-button:hover,
 .fab-button:focus-visible {
@@ -2402,10 +2425,15 @@ html[data-theme="light"] .background-result-toast {
 .fab-root.open .fab-button svg {
   transform: rotate(45deg);
 }
-.fab-button.first-visit {
+.fab-button.idle-animated {
   animation:
-    fab-enter 0.24s ease,
-    fab-pulse 1.6s 0.3s ease-in-out 3;
+    fab-idle-float 2.4s ease-in-out infinite,
+    fab-pulse 2.2s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fab-button.idle-animated {
+    animation: none;
+  }
 }
 .fab-tooltip,
 .fab-first-hint {
@@ -2461,6 +2489,33 @@ html[data-theme="light"] .background-result-toast {
 .fab-first-hint::after {
   border-color: #a5f3fc;
 }
+.fab-root.open-right .fab-tooltip,
+.fab-root.open-right .fab-first-hint {
+  right: auto;
+  left: 66px;
+  transform: translateX(-5px);
+}
+.fab-root.open-right .fab-first-hint {
+  transform: none;
+}
+.fab-root.open-right:not(.open):hover .fab-tooltip {
+  transform: none;
+}
+.fab-root.open-right .fab-tooltip::after,
+.fab-root.open-right .fab-first-hint::after {
+  right: auto;
+  left: -5px;
+  border-top: 0;
+  border-right: 0;
+  border-left: 1px solid #2a3752;
+  border-bottom: 1px solid #2a3752;
+}
+.fab-root.open-right .fab-first-hint::after {
+  border-color: #a5f3fc;
+}
+html[data-theme="light"] .fab-root.open-right .fab-tooltip::after {
+  border-color: #d5dfeb;
+}
 .fab-root.open .fab-tooltip,
 .fab-root.open .fab-first-hint {
   display: none;
@@ -2471,6 +2526,20 @@ html[data-theme="light"] .background-result-toast {
   padding: 10px;
   box-shadow: 0 22px 65px rgba(0, 0, 0, 0.42);
   animation: enter 0.18s ease;
+}
+.fab-root.custom-pos .quick-action-menu {
+  position: absolute;
+  bottom: 68px;
+  right: 0;
+  margin-bottom: 0;
+}
+.fab-root.custom-pos.open-down .quick-action-menu {
+  top: 68px;
+  bottom: auto;
+}
+.fab-root.custom-pos.open-right .quick-action-menu {
+  left: 0;
+  right: auto;
 }
 .quick-action-sheet {
   display: none;
@@ -4704,9 +4773,12 @@ html[lang="km"] .result-action-bar .button {
     justify-content: center;
   }
   .fab-root {
-    right: 0;
-    left: 0;
-    bottom: 36px;
+    right: 0 !important;
+    left: 0 !important;
+    bottom: 36px !important;
+    top: auto !important;
+    width: auto !important;
+    height: auto !important;
     align-items: center;
     transform: none;
     pointer-events: none;
@@ -4722,6 +4794,8 @@ html[lang="km"] .result-action-bar .button {
     border: 5px solid #0c121f;
     box-sizing: content-box;
     box-shadow: 0 8px 28px rgba(34, 211, 238, 0.38);
+    cursor: pointer;
+    touch-action: manipulation;
   }
   html[data-theme="light"] .fab-button {
     border-color: #ffffff;
