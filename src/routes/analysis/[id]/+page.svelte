@@ -17,6 +17,7 @@
   import OverlayInput from "#lib/components/analysis/OverlayInput.svelte";
   import ResultView from "#lib/components/analysis/ResultView.svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
+  import BrandLogo from "#lib/components/layout/BrandLogo.svelte";
   import { appState } from "#lib/state/app.svelte.ts";
 
   type OverlayPhase = "analyzing" | "result" | "input" | "error";
@@ -274,22 +275,24 @@
   onkeydown={handleKeyDown}
 >
   <header class="analysis-overlay-topbar">
-    <div class="overlay-brand">
-      <img class="overlay-brand-logo" src="/safemate-logo.png" alt="SafeMate" />
+    <div class="analysis-overlay-topbar-inner">
+      <div class="brand">
+        <BrandLogo />
+      </div>
+      {#if phase === "result"}
+        <strong>{t("overlay.resultTopTitle")}</strong>
+      {:else}
+        <span></span>
+      {/if}
+      <button
+        bind:this={closeBtnEl}
+        type="button"
+        onclick={requestExit}
+        aria-label={t("overlay.closeAria")}
+      >
+        <X size={22} />
+      </button>
     </div>
-    {#if phase === "result"}
-      <strong>{t("overlay.resultTopTitle")}</strong>
-    {:else}
-      <span></span>
-    {/if}
-    <button
-      bind:this={closeBtnEl}
-      type="button"
-      onclick={requestExit}
-      aria-label={t("overlay.closeAria")}
-    >
-      <X size={22} />
-    </button>
   </header>
 
   <div class={`analysis-overlay-content ${phase}`}>

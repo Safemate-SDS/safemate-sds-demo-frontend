@@ -2,7 +2,6 @@
   import { browser } from "$app/env";
   import { page } from "$app/state";
   import {
-    Clipboard,
     Image,
     Link2,
     Megaphone,
@@ -32,16 +31,16 @@
       Icon: MessageSquareText,
     },
     {
-      id: "url",
-      labelKey: "quickActions.checkLink",
-      hintKey: "quickActions.checkLinkHint",
-      Icon: Link2,
-    },
-    {
       id: "screenshot",
       labelKey: "quickActions.uploadScreenshot",
       hintKey: "quickActions.uploadScreenshotHint",
       Icon: Image,
+    },
+    {
+      id: "url",
+      labelKey: "quickActions.checkLink",
+      hintKey: "quickActions.checkLinkHint",
+      Icon: Link2,
     },
     {
       id: "report",
@@ -57,8 +56,8 @@
   let firstHint = $state(false);
 
   let triggerEl = $state<HTMLButtonElement | null>(null);
-  let desktopFirstEl = $state<HTMLButtonElement | null>(null);
-  let mobileFirstEl = $state<HTMLButtonElement | null>(null);
+  let desktopMenuEl = $state<HTMLElement | null>(null);
+  let mobileSheetEl = $state<HTMLElement | null>(null);
   let lastScroll = 0;
 
   const pathname = $derived(page.url.pathname);
@@ -75,8 +74,7 @@
     };
 
     if (pathname === "/") {
-      order = order.filter((a) => a.id !== appState.activeAnalyzeTab);
-      prioritize(order.some((a) => a.id === "screenshot") ? "screenshot" : order[0].id);
+      prioritize(appState.activeAnalyzeTab === "screenshot" ? "message" : "screenshot");
     } else if (
       pathname.startsWith("/community") ||
       pathname === "/my-reports" ||
@@ -163,11 +161,9 @@
   $effect(() => {
     if (!open || !browser) return;
     const timer = setTimeout(() => {
-      if (window.innerWidth <= 760) {
-        mobileFirstEl?.focus();
-      } else {
-        desktopFirstEl?.focus();
-      }
+      const container = window.innerWidth <= 760 ? mobileSheetEl : desktopMenuEl;
+      const firstAction = container?.querySelector<HTMLButtonElement>(".quick-action-item");
+      firstAction?.focus();
     }, 20);
     return () => clearTimeout(timer);
   });
@@ -184,20 +180,6 @@
       return;
     }
     appState.openQuickAnalyze({ tab: action.id, focusInput: true });
-  }
-
-  async function pasteAndAnalyze() {
-    let text =
-      "URGENT: Your bank account has been suspended. Verify now at http://abc-bank-secure.xyz";
-    try {
-      const clip = await navigator.clipboard?.readText();
-      if (clip && clip.trim()) text = clip.trim();
-    } catch {
-      // Clipboard read may require permission; fall back to sample text.
-    }
-    close(false);
-    appState.toast(t("toast.pastedFromClipboard"));
-    appState.openQuickAnalyze({ tab: "message", value: text, autoAnalyze: true });
   }
 
   function trapKeys(event: KeyboardEvent & { currentTarget: HTMLElement }) {
@@ -233,6 +215,7 @@
   <div class="fab-root" class:hidden class:open>
     {#if open}
       <section
+        bind:this={desktopMenuEl}
         class="quick-action-menu panel"
         role="menu"
         tabindex="-1"
@@ -240,20 +223,6 @@
         transition:fly={{ y: 10, duration: 170 }}
       >
         <div class="quick-context">{t("quickActions.title")}</div>
-        <button
-          bind:this={desktopFirstEl}
-          type="button"
-          class="quick-paste-action"
-          onclick={pasteAndAnalyze}
-          role="menuitem"
-        >
-          <span><Clipboard size={19} /></span>
-          <div>
-            <strong>{t("quickActions.pasteAnalyze")}</strong>
-            <small>{t("quickActions.pasteHint")}</small>
-          </div>
-        </button>
-        <div class="quick-menu-divider"></div>
         {#each actions as action, index (action.id)}
           {@const Icon = action.Icon}
           <div class="quick-stagger" style={`--quick-index: ${index}`}>
@@ -275,6 +244,7 @@
       </section>
 
       <section
+        bind:this={mobileSheetEl}
         class="quick-action-sheet panel"
         role="menu"
         tabindex="-1"
@@ -292,19 +262,6 @@
             <X size={19} />
           </button>
         </div>
-        <button
-          bind:this={mobileFirstEl}
-          type="button"
-          class="quick-paste-action"
-          onclick={pasteAndAnalyze}
-          role="menuitem"
-        >
-          <span><Clipboard size={19} /></span>
-          <div>
-            <strong>{t("quickActions.pasteAnalyze")}</strong>
-            <small>{t("quickActions.pasteHint")}</small>
-          </div>
-        </button>
         <div class="quick-sheet-grid">
           {#each actions as action, index (action.id)}
             {@const Icon = action.Icon}

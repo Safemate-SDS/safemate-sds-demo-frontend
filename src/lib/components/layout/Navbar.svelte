@@ -3,6 +3,7 @@
   import { CircleUserRound, FileSearch, Globe2, ShieldCheck } from "@lucide/svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
   import LanguageSwitcher from "./LanguageSwitcher.svelte";
+  import BrandLogo from "./BrandLogo.svelte";
   import ThemeToggle from "./ThemeToggle.svelte";
 
   let menuOpen = $state(false);
@@ -46,7 +47,7 @@
 <header class="navbar">
   <div class="nav-inner">
     <a href="/" class="brand" aria-label={t("nav.homeAria")}>
-      <img class="brand-logo" src="/safemate-logo.png" alt="SafeMate" />
+      <BrandLogo />
     </a>
 
     <nav class="desktop-nav" aria-label={t("nav.mainAria")}>
