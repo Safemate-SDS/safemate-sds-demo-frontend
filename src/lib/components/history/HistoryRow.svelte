@@ -22,7 +22,7 @@
   href={`/analysis/${encodeURIComponent(check.id)}`}
   class="history-row"
   onclick={() => {
-    appState.overlayReturnPath = "/history";
+    appState.setOverlayReturnPath("/history");
   }}
 >
   <span class={`history-status ${riskClass}`}>

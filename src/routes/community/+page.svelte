@@ -1,5 +1,6 @@
 <script lang="ts">
-  import { ChevronDown, Megaphone, Search, UsersRound } from "@lucide/svelte";
+  import { Check, ChevronDown, Megaphone, Search, UsersRound } from "@lucide/svelte";
+  import { Select } from "bits-ui";
   import type { Report } from "#lib/api";
   import CommunitySidebar from "#lib/components/community/CommunitySidebar.svelte";
   import ReportCard from "#lib/components/community/ReportCard.svelte";
@@ -24,6 +25,15 @@
   let sort = $state<SortOption>("newest");
   let query = $state("");
   let verifiedOnly = $state(false);
+
+  const sortOptions: { value: SortOption; labelKey: string }[] = [
+    { value: "newest", labelKey: "community.sortNewest" },
+    { value: "mostReported", labelKey: "community.sortMostReported" },
+    { value: "mostHelpful", labelKey: "community.sortMostHelpful" },
+  ];
+  const sortLabel = $derived(
+    t(sortOptions.find((o) => o.value === sort)?.labelKey ?? "community.sortNewest"),
+  );
 
   $effect(() => {
     void appState.ensureReports();
@@ -90,14 +100,36 @@
         <input type="checkbox" bind:checked={verifiedOnly} />
         <span></span> {t("community.verifiedOnly")}
       </label>
-      <label class="select-wrap">
-        <select bind:value={sort} aria-label={t("community.sortNewest")}>
-          <option value="newest">{t("community.sortNewest")}</option>
-          <option value="mostReported">{t("community.sortMostReported")}</option>
-          <option value="mostHelpful">{t("community.sortMostHelpful")}</option>
-        </select>
-        <ChevronDown size={14} />
-      </label>
+      <Select.Root
+        type="single"
+        bind:value={sort}
+        items={sortOptions.map((o) => ({ value: o.value, label: t(o.labelKey) }))}
+      >
+        <Select.Trigger class="select-wrap select-trigger" aria-label={t("community.sortNewest")}>
+          <span>{sortLabel}</span>
+          <ChevronDown size={14} />
+        </Select.Trigger>
+        <Select.Portal>
+          <Select.Content class="select-content panel" sideOffset={6}>
+            <Select.Viewport>
+              {#each sortOptions as option (option.value)}
+                <Select.Item
+                  class="select-item"
+                  value={option.value}
+                  label={t(option.labelKey)}
+                >
+                  {#snippet children({ selected })}
+                    <span>{t(option.labelKey)}</span>
+                    {#if selected}
+                      <Check size={13} />
+                    {/if}
+                  {/snippet}
+                </Select.Item>
+              {/each}
+            </Select.Viewport>
+          </Select.Content>
+        </Select.Portal>
+      </Select.Root>
       <label class="search-input community-search">
         <Search size={16} />
         <input bind:value={query} placeholder={t("community.searchPlaceholder")} />

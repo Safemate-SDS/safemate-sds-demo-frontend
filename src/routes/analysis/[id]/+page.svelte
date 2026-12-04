@@ -162,6 +162,22 @@
     return () => window.removeEventListener("pointerdown", onPointer);
   });
 
+  // Ensure Escape always triggers overlay exit/confirmation regardless of focus target
+  $effect(() => {
+    if (!browser) return;
+    const onWindowKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || confirmStop) return;
+      event.preventDefault();
+      if (moreOpen) {
+        moreOpen = false;
+        return;
+      }
+      requestExit();
+    };
+    window.addEventListener("keydown", onWindowKeyDown);
+    return () => window.removeEventListener("keydown", onWindowKeyDown);
+  });
+
   function requestExit() {
     if (phase === "analyzing") {
       confirmStop = true;

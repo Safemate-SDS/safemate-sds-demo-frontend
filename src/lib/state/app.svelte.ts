@@ -42,8 +42,23 @@ class AppState {
   analyzeQuickDraft = $state<AnalyzeQuickDraft | undefined>(undefined);
   reportPrefill = $state<ReportPrefillDraft | undefined>(undefined);
 
+  private returnStorageKey = "safemate-overlay-return";
+
   /** Route to return to when closing the URL-driven analysis overlay. */
-  overlayReturnPath = $state<string | null>(null);
+  overlayReturnPath = $state<string | null>(
+    browser ? sessionStorage.getItem("safemate-overlay-return") : null,
+  );
+
+  setOverlayReturnPath(path: string | null) {
+    this.overlayReturnPath = path;
+    if (!browser) return;
+    try {
+      if (path) sessionStorage.setItem(this.returnStorageKey, path);
+      else sessionStorage.removeItem(this.returnStorageKey);
+    } catch {
+      // Ignore storage errors.
+    }
+  }
 
   private toastTimer: ReturnType<typeof setTimeout> | undefined;
   private backgroundPollers = new Map<string, ReturnType<typeof setInterval>>();
@@ -86,7 +101,7 @@ class AppState {
     payload: { kind: InputKind; content: string; file?: File; imageUrl?: string },
     returnPath = "/",
   ) {
-    this.overlayReturnPath = returnPath;
+    this.setOverlayReturnPath(returnPath);
     let created: AnalysisResult;
     if (payload.kind === "url") {
       created = await api.analyzeUrl(payload.content);
@@ -166,7 +181,7 @@ class AppState {
 
   async closeAnalysisOverlay() {
     const target = this.overlayReturnPath;
-    this.overlayReturnPath = null;
+    this.setOverlayReturnPath(null);
     if (target && !target.startsWith("/analysis") && !target.startsWith("/result")) {
       await goto(target);
       return;

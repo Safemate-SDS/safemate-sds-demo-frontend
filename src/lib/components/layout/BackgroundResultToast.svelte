@@ -13,7 +13,7 @@
   function viewResult() {
     if (!appState.backgroundBanner) return;
     const id = appState.backgroundBanner.analysisId;
-    appState.overlayReturnPath = page.url.pathname;
+    appState.setOverlayReturnPath(page.url.pathname);
     appState.dismissBanner();
     void goto(`/analysis/${encodeURIComponent(id)}`);
   }
