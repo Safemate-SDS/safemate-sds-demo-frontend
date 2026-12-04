@@ -1,7 +1,19 @@
 <script lang="ts">
   import { page } from "$app/state";
-  import { CircleUserRound, FileSearch, Globe2, ShieldCheck } from "@lucide/svelte";
+  import {
+    Bot,
+    CircleUserRound,
+    Crown,
+    FileSearch,
+    Globe2,
+    LogOut,
+    ShieldCheck,
+    Smartphone,
+    UserPlus,
+  } from "@lucide/svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
+  import { appState } from "#lib/state/app.svelte.ts";
+  import { authStore } from "#lib/state/auth.svelte.ts";
   import LanguageSwitcher from "./LanguageSwitcher.svelte";
   import BrandLogo from "./BrandLogo.svelte";
   import ThemeToggle from "./ThemeToggle.svelte";
@@ -87,22 +99,107 @@
           bind:this={triggerEl}
           type="button"
           class="avatar"
+          class:signed-in={authStore.isRegistered}
           aria-label={t("nav.openProfileMenu")}
           aria-expanded={menuOpen}
           aria-haspopup="menu"
           onclick={() => (menuOpen = !menuOpen)}
         >
-          <CircleUserRound size={22} />
+          {#if authStore.user}
+            <span class="avatar-initial" aria-hidden="true">
+              {authStore.user.name.slice(0, 1).toUpperCase()}
+            </span>
+          {:else}
+            <CircleUserRound size={22} />
+          {/if}
         </button>
 
         {#if menuOpen}
           <div class="avatar-menu panel" role="menu">
+            <div class="avatar-account-box">
+              {#if authStore.user}
+                <div class="avatar-account-meta">
+                  <strong>{authStore.user.name}</strong>
+                  <span>{authStore.user.email}</span>
+                </div>
+                <span class="plan-pill normal">{t("nav.normalPlan")}</span>
+              {:else}
+                <div class="avatar-account-meta">
+                  <strong>{t("nav.guestAccount")}</strong>
+                  <span>{t("nav.guestAllowance")}</span>
+                </div>
+                <button
+                  type="button"
+                  class="avatar-register-btn"
+                  role="menuitem"
+                  onclick={() => {
+                    closeMenu(false);
+                    authStore.openAuthModal("register");
+                  }}
+                >
+                  <UserPlus size={14} /> {t("nav.registerAccount")}
+                </button>
+              {/if}
+            </div>
+
+            <button
+              type="button"
+              class="avatar-menu-item"
+              role="menuitem"
+              onclick={() => {
+                closeMenu(false);
+                authStore.openPlansModal();
+              }}
+            >
+              <Crown size={16} /> {t("nav.planUsage")}
+            </button>
             <a href="/my-reports" role="menuitem" onclick={() => closeMenu(false)}>
               <FileSearch size={16} /> {t("nav.myReports")}
             </a>
             <a href="/moderation" role="menuitem" onclick={() => closeMenu(false)}>
               <ShieldCheck size={16} /> {t("nav.moderator")} <span>{t("nav.demoBadge")}</span>
             </a>
+
+            <div class="avatar-menu-divider" role="separator"></div>
+
+            <button
+              type="button"
+              class="avatar-menu-item"
+              role="menuitem"
+              onclick={() => {
+                closeMenu(false);
+                authStore.openTelegramModal();
+              }}
+            >
+              <Bot size={16} /> {t("nav.tryTelegramBot")}
+            </button>
+            <button
+              type="button"
+              class="avatar-menu-item"
+              role="menuitem"
+              onclick={() => {
+                closeMenu(false);
+                authStore.openDownloadModal();
+              }}
+            >
+              <Smartphone size={16} /> {t("nav.downloadApp")}
+            </button>
+
+            {#if authStore.isRegistered}
+              <button
+                type="button"
+                class="avatar-menu-item danger"
+                role="menuitem"
+                onclick={() => {
+                  closeMenu(false);
+                  authStore.logout();
+                  appState.toast(t("toast.signedOut"));
+                }}
+              >
+                <LogOut size={16} /> {t("nav.signOut")}
+              </button>
+            {/if}
+
             <div class="menu-settings">
               <div>
                 <Globe2 size={16} /> {t("nav.settings")}

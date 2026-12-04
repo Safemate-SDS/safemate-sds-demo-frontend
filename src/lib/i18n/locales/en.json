@@ -10,9 +10,17 @@
     "scamGuide": "Scam Guide",
     "guide": "Guide",
     "openProfileMenu": "Open profile menu",
+    "guestAccount": "Guest",
+    "guestAllowance": "1 free check per type",
+    "registerAccount": "Register / Sign in",
+    "normalPlan": "Normal plan",
+    "planUsage": "Plan & daily quota",
+    "signOut": "Sign out",
     "myReports": "My Reports",
     "moderator": "Moderator",
     "demoBadge": "demo",
+    "tryTelegramBot": "Try Telegram bot",
+    "downloadApp": "Download app (Android, iOS)",
     "settings": "Settings",
     "lightMode": "Light mode",
     "darkMode": "Dark mode",
@@ -514,7 +522,97 @@
     "approved": "Report approved and published",
     "rejected": "Report rejected",
     "markedDuplicate": "Marked as duplicate",
-    "merged": "Report merged"
+    "merged": "Report merged",
+    "accountRegistered": "Registered on Normal plan (3 checks/day per type)",
+    "signedIn": "Signed in to Normal plan",
+    "signedOut": "Signed out to Guest mode",
+    "telegramCopied": "Copied @SafeMateBot",
+    "appComingSoon": "Mobile app release coming soon"
+  },
+  "quota": {
+    "guestTag": "Guest · 1 free per type",
+    "normalTag": "Normal plan · 3/day per type",
+    "remainingSingle": "{remaining} / {limit} left",
+    "remainingDaily": "{remaining} / {limit} left today",
+    "guestExhausted": "Guest limit reached for this type. Register free to get 3/day.",
+    "dailyExhausted": "Today’s Normal plan limit reached for this type. Resets tomorrow.",
+    "registerUnlock": "Register for 3/day",
+    "viewPlans": "Plans",
+    "messageShort": "Message",
+    "urlShort": "Link",
+    "screenshotShort": "Image"
+  },
+  "auth": {
+    "closeAria": "Close dialog",
+    "registerTitle": "Register for Normal plan",
+    "loginTitle": "Sign in to SafeMate",
+    "limitReasonBanner": "You have used your 1 free guest check for {type}. Create a free Normal plan account to analyze up to 3 messages, 3 images, and 3 links every day.",
+    "registerSubtitle": "Get 3 daily checks each for messages, images, and links.",
+    "loginSubtitle": "Access your Normal plan daily quota across devices.",
+    "registerTab": "Register",
+    "loginTab": "Sign in",
+    "nameLabel": "Full name",
+    "namePlaceholder": "e.g. Sokha Dara",
+    "emailLabel": "Email address",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "Minimum 6 characters",
+    "normalPerkTitle": "Included free with Normal plan",
+    "normalPerkDesc": "3 Messages + 3 Images + 3 Links per day",
+    "createAccount": "Create Normal account",
+    "signInSubmit": "Sign in",
+    "validationError": "Please enter a valid email address."
+  },
+  "plans": {
+    "title": "Plans & Daily Quota",
+    "subtitle": "Your current scam-check limits and upcoming plans.",
+    "dailyLimitBanner": "You reached today’s 3/day Normal plan limit for {type}. Your quota resets tomorrow.",
+    "usageSummaryGuest": "Guest trial remaining",
+    "usageSummaryDaily": "Today’s Normal plan remaining",
+    "freeLabel": "Free",
+    "activeBadge": "Active",
+    "comingSoonBadge": "Coming soon",
+    "comingSoonAction": "Coming soon",
+    "registerCta": "Register free",
+    "normal": {
+      "name": "Normal Plan",
+      "desc": "Free registered account for everyday scam protection.",
+      "f1": "3 Message checks per day",
+      "f2": "3 Image (OCR) checks per day",
+      "f3": "3 Link checks per day",
+      "f4": "Full risk breakdown & history"
+    },
+    "plus": {
+      "name": "Plus Plan",
+      "desc": "Higher daily allowance and priority OCR scanning."
+    },
+    "pro": {
+      "name": "Pro Plan",
+      "desc": "Unlimited checks and family alert sharing."
+    }
+  },
+  "channels": {
+    "telegram": {
+      "title": "Try SafeMate Telegram Bot",
+      "subtitle": "Forward suspicious messages, links, or screenshots right inside Telegram for instant scam checks.",
+      "handleLabel": "Bot handle",
+      "f1": "Forward suspicious Telegram or SMS texts",
+      "f2": "Send screenshots for quick OCR warning detection",
+      "f3": "Works in English and Khmer",
+      "copyHandle": "Copy @SafeMateBot",
+      "openBot": "Open @SafeMateBot"
+    },
+    "download": {
+      "title": "Download SafeMate App",
+      "subtitle": "Check messages, links, and screenshots on the go for Android and iOS.",
+      "androidTitle": "Android",
+      "androidDesc": "Google Play & APK package · Android 9+",
+      "androidBtn": "Download for Android",
+      "iosTitle": "iOS",
+      "iosDesc": "App Store · iPhone & iPad (iOS 15+)",
+      "iosBtn": "Download for iOS",
+      "comingSoonBadge": "Coming soon"
+    }
   },
   "time": {
     "justNow": "just now",

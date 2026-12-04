@@ -1,6 +1,7 @@
 <script lang="ts">
   import { Image, Link2, MessageSquareText, UploadCloud } from "@lucide/svelte";
   import type { InputKind } from "#lib/api";
+  import QuotaBar from "#lib/components/account/QuotaBar.svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
 
   let {
@@ -107,6 +108,8 @@
         <strong>{value || t("overlay.uploadPrompt")}</strong>
       </label>
     {/if}
+
+    <QuotaBar activeTab={tab} />
 
     <button
       type="button"

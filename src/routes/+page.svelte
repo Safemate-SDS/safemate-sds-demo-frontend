@@ -16,6 +16,7 @@
     UploadCloud,
   } from "@lucide/svelte";
   import type { InputKind } from "#lib/api";
+  import QuotaBar from "#lib/components/account/QuotaBar.svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
   import { appState } from "#lib/state/app.svelte.ts";
 
@@ -253,6 +254,8 @@
             </small>
           </label>
         {/if}
+
+        <QuotaBar activeTab={tab} />
 
         <div class="input-actions">
           <button

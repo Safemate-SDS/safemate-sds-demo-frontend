@@ -8,6 +8,7 @@ import {
   type RiskLevel,
   type SubmitReportInput,
 } from "#lib/api";
+import { authStore } from "#lib/state/auth.svelte.ts";
 
 export interface AnalyzeQuickDraft {
   tab: InputKind;
@@ -100,7 +101,16 @@ class AppState {
   async startAnalysis(
     payload: { kind: InputKind; content: string; file?: File; imageUrl?: string },
     returnPath = "/",
-  ) {
+  ): Promise<AnalysisResult | null> {
+    if (!authStore.canAnalyze(payload.kind)) {
+      if (authStore.isRegistered) {
+        authStore.openPlansModal(payload.kind);
+      } else {
+        authStore.openAuthModal("register", payload.kind);
+      }
+      return null;
+    }
+
     this.setOverlayReturnPath(returnPath);
     let created: AnalysisResult;
     if (payload.kind === "url") {
@@ -110,6 +120,7 @@ class AppState {
     } else {
       created = await api.analyzeText(payload.content);
     }
+    authStore.consume(payload.kind);
     await goto(`/analysis/${encodeURIComponent(created.id)}`);
     return created;
   }
