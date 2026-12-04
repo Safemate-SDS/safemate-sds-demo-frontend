@@ -21,8 +21,16 @@
       <span>
         <Shield size={24} />
       </span>
-      <AlertDialog.Title level={2}>{t("overlay.stopTitle")}</AlertDialog.Title>
-      <AlertDialog.Description>{t("overlay.stopDesc")}</AlertDialog.Description>
+      <AlertDialog.Title level={2}>
+        {#snippet child({ props })}
+          <h2 {...props}>{t("overlay.stopTitle")}</h2>
+        {/snippet}
+      </AlertDialog.Title>
+      <AlertDialog.Description>
+        {#snippet child({ props })}
+          <p {...props}>{t("overlay.stopDesc")}</p>
+        {/snippet}
+      </AlertDialog.Description>
       <AlertDialog.Action class="button primary" onclick={onKeep}>
         {t("overlay.keepBackground")}
       </AlertDialog.Action>
