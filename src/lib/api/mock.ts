@@ -600,9 +600,9 @@ export const mockApi: SafeMateApi = {
 
     const startedAt = pendingStartTimes.get(id) ?? new Date(current.createdAt).getTime();
     const elapsed = Date.now() - startedAt;
-    const totalDuration = current.kind === "screenshot" ? 2300 : 1850;
+    const totalDuration = current.kind === "screenshot" ? 5200 : 4200;
 
-    if (elapsed < 450) {
+    if (elapsed < 750) {
       return current;
     }
     if (elapsed < totalDuration) {

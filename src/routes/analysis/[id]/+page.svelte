@@ -107,16 +107,21 @@
       }
     }, 450);
 
+    const stepStartedAt = Date.now();
     stepTimer = setInterval(() => {
       if (phase !== "analyzing") return;
       const stepCount = analysis?.kind === "screenshot" ? 4 : 3;
-      if (completed < stepCount - 1) {
-        completed += 1;
-        progress = Math.min(92, Math.round(((completed + 0.5) / stepCount) * 94));
-      } else {
-        progress = Math.min(95, progress + 3);
+      const expectedTotal = analysis?.kind === "screenshot" ? 5000 : 4000;
+      const elapsed = Date.now() - stepStartedAt;
+      const nextCompleted = Math.min(
+        stepCount - 1,
+        Math.floor((elapsed / expectedTotal) * stepCount),
+      );
+      if (nextCompleted > completed) {
+        completed = nextCompleted;
       }
-    }, 520);
+      progress = Math.min(95, Math.max(8, Math.round((elapsed / expectedTotal) * 94)));
+    }, 180);
 
     return () => {
       cancelled = true;
