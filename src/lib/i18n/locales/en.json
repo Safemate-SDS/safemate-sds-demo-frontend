@@ -1,0 +1,528 @@
+{
+  "nav": {
+    "homeAria": "SafeMate home",
+    "mainAria": "Main navigation",
+    "mobileAria": "Mobile navigation",
+    "analyze": "Analyze",
+    "history": "History",
+    "community": "Community",
+    "newReportsAria": "New reports",
+    "scamGuide": "Scam Guide",
+    "guide": "Guide",
+    "openProfileMenu": "Open profile menu",
+    "myReports": "My Reports",
+    "moderator": "Moderator",
+    "demoBadge": "demo",
+    "settings": "Settings",
+    "lightMode": "Light mode",
+    "darkMode": "Dark mode",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "language": "Language"
+  },
+  "risk": {
+    "SCAM": "Dangerous",
+    "WARNING": "Suspicious",
+    "LOW_RISK": "Safe",
+    "UNKNOWN": "Unknown",
+    "verdictTitle": {
+      "SCAM": "Likely a scam",
+      "WARNING": "Be careful",
+      "LOW_RISK": "Looks safe",
+      "UNKNOWN": "Unable to verify"
+    },
+    "verdictSummary": {
+      "SCAM": "This content shows multiple signs commonly associated with scams.",
+      "WARNING": "Some patterns look unusual. Verify the sender before taking action.",
+      "LOW_RISK": "We found no strong scam signals, but it’s still smart to stay alert.",
+      "UNKNOWN": "We could not determine a clear risk score from this input. Treat unverified messages with caution."
+    },
+    "confidence": "Confidence",
+    "riskScore": "Risk score",
+    "riskScoreOutOf100": "Risk score out of 100"
+  },
+  "scamType": {
+    "BANK_PHISHING": "Bank phishing",
+    "PHISHING_LINK": "Phishing link",
+    "FAKE_PRIZE": "Fake prize",
+    "JOB_SCAM": "Job scam",
+    "INVESTMENT": "Investment",
+    "ROMANCE": "Romance",
+    "OTHER": "Other",
+    "NONE": "None detected"
+  },
+  "channel": {
+    "SMS": "SMS",
+    "Telegram": "Telegram",
+    "Facebook": "Facebook",
+    "Phone call": "Phone call",
+    "Email": "Email",
+    "Website": "Website"
+  },
+  "reportStatus": {
+    "verified": "Verified",
+    "review": "Under review",
+    "rejected": "Rejected"
+  },
+  "analyze": {
+    "eyebrow": "AI-powered scam detection",
+    "title": "Check before you trust.",
+    "subtitle": "Paste a message, link, or screenshot. SafeMate tells you if it’s a scam in seconds.",
+    "tabsAria": "Analysis input type",
+    "tabs": {
+      "message": "Message",
+      "url": "URL",
+      "screenshot": "Screenshot"
+    },
+    "messagePlaceholder": "Paste the suspicious message here...",
+    "messageAria": "Suspicious message",
+    "charCount": "{count} / 1,200",
+    "tryExample": "Try an example",
+    "examples": {
+      "bankPhishing": "Bank phishing",
+      "fakePrize": "Fake prize",
+      "jobScam": "Job scam",
+      "safeMessage": "Safe message",
+      "kmBank": "សារធនាគារក្លែងក្លាយ",
+      "kmPrize": "រង្វាន់ក្លែងក្លាយ",
+      "kmJob": "ការងារក្លែងក្លាយ"
+    },
+    "urlPlaceholder": "https://...",
+    "urlAria": "Website URL",
+    "dropTitle": "Drop a screenshot here, or",
+    "browse": "browse",
+    "fileMeta": "PNG, JPG or WEBP · up to 10 MB",
+    "replaceHint": "Click or drop to replace",
+    "ocrHint": "We extract the text from your image (OCR)",
+    "uploadedAlt": "Uploaded screenshot preview",
+    "clear": "Clear",
+    "submit": "Analyze",
+    "khmerBetaNote": "Khmer message analysis is in beta and may be less accurate than English.",
+    "trust": {
+      "financeTitle": "Finance scams",
+      "financeDesc": "Spot fake bank alerts and payment requests.",
+      "phishingTitle": "Phishing links",
+      "phishingDesc": "Check suspicious URLs before you open them.",
+      "jobsTitle": "Fake jobs & prizes",
+      "jobsDesc": "Catch offers that sound too good to be true."
+    },
+    "disclaimer": "SafeMate gives guidance, not a guarantee. Never share OTPs or passwords."
+  },
+  "overlay": {
+    "resultTopTitle": "Result",
+    "closeAria": "Close",
+    "analyzingTitle": "Analyzing...",
+    "analyzingAlt": "Screenshot being analyzed",
+    "steps": {
+      "ocr": "Extracting text (OCR)",
+      "patterns": "Checking scam patterns",
+      "classifier": "Running AI classifier",
+      "links": "Scanning link reputation"
+    },
+    "stepStatus": {
+      "complete": "Complete",
+      "checking": "Checking now…",
+      "waiting": "Waiting"
+    },
+    "scamTypePrefix": "Scam type ·",
+    "whyFlagged": "Why we flagged it",
+    "whatWeFound": "What we found",
+    "signalCount": "{count} signals",
+    "originalMessage": "Original message",
+    "analyzedUrl": "Analyzed URL",
+    "extractedOcr": "Extracted text (OCR)",
+    "detectedUrls": "Detected links",
+    "howDecided": "How we decided",
+    "howDecidedIntro": "SafeMate combines pattern matching, language analysis, and link signals.",
+    "whatToDo": "What you should do",
+    "disclaimer": "This is an automated assessment and may not be 100% accurate.",
+    "savedToHistory": "Saved to history",
+    "viewInHistory": "View in History",
+    "analyzeAnother": "Analyze another",
+    "reportAsScam": "Report as scam",
+    "moreActions": "More actions",
+    "copyReport": "Copy report",
+    "saveToHistory": "Save to history",
+    "stopTitle": "Stop analyzing?",
+    "stopDesc": "Your check can continue while you use the rest of SafeMate.",
+    "keepBackground": "Keep analyzing in background",
+    "stopButton": "Stop",
+    "errorTitle": "Something went wrong",
+    "errorDesc": "We couldn’t complete this check. Your content has not been saved.",
+    "tryAgain": "Try again",
+    "close": "Close",
+    "inputTitle": "Analyze another",
+    "inputSubtitle": "Choose what you want SafeMate to check.",
+    "uploadPrompt": "Upload screenshot",
+    "bgReady": "Analysis ready",
+    "bgSaved": "Saved to history",
+    "bgViewResult": "View result",
+    "bgView": "View"
+  },
+  "flags": {
+    "CREATES_URGENCY": {
+      "title": "Creates urgency",
+      "detail": "A short deadline pressures you to act before thinking."
+    },
+    "IMPERSONATES_ORG": {
+      "title": "Impersonates a trusted organization",
+      "detail": "The sender claims to represent a bank or service."
+    },
+    "SUSPICIOUS_DOMAIN": {
+      "title": "Suspicious link domain",
+      "detail": "The link does not use an official organization domain."
+    },
+    "REQUESTS_SENSITIVE": {
+      "title": "Requests sensitive action",
+      "detail": "It asks you to verify credentials or account details."
+    },
+    "TOO_GOOD_TRUE": {
+      "title": "Too good to be true",
+      "detail": "Unexpected rewards are a common way to gain attention."
+    },
+    "PROMO_PRESSURE": {
+      "title": "Promotional pressure",
+      "detail": "The offer encourages a quick response."
+    },
+    "UNVERIFIED_SENDER": {
+      "title": "Unverified sender",
+      "detail": "There is no clear way to confirm who sent this."
+    },
+    "NO_PRESSURE": {
+      "title": "No pressure tactics found",
+      "detail": "The message does not create artificial urgency."
+    },
+    "NO_SENSITIVE_REQUEST": {
+      "title": "No suspicious requests",
+      "detail": "It does not ask for passwords, payments, or account details."
+    },
+    "INSUFFICIENT_CONTEXT": {
+      "title": "Limited context available",
+      "detail": "The input was too short or ambiguous for strong pattern matching."
+    }
+  },
+  "signals": {
+    "RULES": "Rule-based checks",
+    "SCAMBERT": "AI classifier (SCAMBERT)",
+    "LINK_REPUTATION": "Link reputation"
+  },
+  "advice": {
+    "DO_NOT_CLICK": "Do not click the link",
+    "NO_OTP_PASSWORD": "Do not share your OTP or password",
+    "CONTACT_BANK_APP": "Contact your bank through its official app",
+    "BLOCK_REPORT": "Block and report the sender",
+    "NO_UPFRONT_FEE": "Do not pay any upfront fee",
+    "VERIFY_SENDER": "Verify the sender independently",
+    "SEARCH_OFFICIAL": "Search for the offer on the official website",
+    "STOP_IF_PERSONAL": "Stop responding if asked for personal details",
+    "CONFIRM_SENDER": "Confirm the sender if anything feels unusual",
+    "KEEP_PRIVATE": "Keep personal details private",
+    "STAY_ALERT": "Stay alert for follow-up requests"
+  },
+  "redFlags": {
+    "URGENCY": "Urgency",
+    "FAKE_LINK": "Fake link",
+    "IMPERSONATION": "Impersonation",
+    "UNEXPECTED_PRIZE": "Unexpected prize",
+    "PAYMENT_REQUEST": "Payment request",
+    "HIGH_EARNINGS": "High earnings",
+    "MOVES_TELEGRAM": "Moves to Telegram",
+    "NO_INTERVIEW": "No interview",
+    "GUARANTEED_PROFIT": "Guaranteed profit",
+    "UNREALISTIC_RETURN": "Unrealistic return",
+    "OTP_REQUEST": "OTP request",
+    "EMERGENCY_STORY": "Emergency story",
+    "MONEY_REQUEST": "Money request",
+    "AUTHORITY_IMPERSONATION": "Authority impersonation",
+    "THREAT": "Threat",
+    "UNEXPECTED_REWARD": "Unexpected reward",
+    "FEE_REQUEST": "Fee request",
+    "UPFRONT_FEE": "Upfront fee",
+    "CRYPTO_PAYMENT": "Crypto payment",
+    "ARTIFICIAL_SCARCITY": "Artificial scarcity",
+    "UNVERIFIED_SENDER": "Unverified sender"
+  },
+  "history": {
+    "eyebrow": "Your activity",
+    "title": "Check history",
+    "subtitle": "Review your previous SafeMate assessments.",
+    "count": "{count} checks",
+    "searchPlaceholder": "Search checks...",
+    "searchAria": "Search checks",
+    "filters": {
+      "all": "All",
+      "SCAM": "Dangerous",
+      "WARNING": "Suspicious",
+      "LOW_RISK": "Safe"
+    },
+    "emptyTitle": "No checks yet",
+    "emptyDesc": "Try another filter or analyze something new.",
+    "emptyCta": "Start an analysis"
+  },
+  "community": {
+    "eyebrow": "Safer together",
+    "title": "Community Reports",
+    "subtitle": "Scams reported by people like you. Help others stay safe.",
+    "reportCta": "Report a scam",
+    "trendingTitle": "Trending this week",
+    "trendingSubtitle": "Based on community reports",
+    "trendingCount": "{count} reports this week",
+    "trendingTypes": {
+      "fakeBankSms": "Fake bank SMS",
+      "jobScams": "Job scams",
+      "fakePrizes": "Fake prizes",
+      "investment": "Investment"
+    },
+    "filterAll": "All",
+    "verifiedOnly": "Verified only",
+    "sortNewest": "Newest",
+    "sortMostReported": "Most reported",
+    "sortMostHelpful": "Most helpful",
+    "searchPlaceholder": "Search reports...",
+    "emptyTitle": "No reports found",
+    "emptyDesc": "Try changing your search or filters.",
+    "clearFilters": "Clear filters",
+    "reportedPrefix": "reported {time}",
+    "byAuthor": "by {author}",
+    "anonymous": "Anonymous",
+    "you": "You",
+    "gotTooCount": "{count} people got this too",
+    "commentsCount": "{count} comments",
+    "iGotThisToo": "I got this too",
+    "comment": "Comment",
+    "helpful": "Helpful",
+    "moreActions": "More actions",
+    "reportPost": "Report this post",
+    "copyText": "Copy text",
+    "bookmarkAria": "Bookmark report",
+    "statsTitle": "Community stats",
+    "reportsToday": "Reports today",
+    "verifiedMonth": "Verified this month",
+    "contributorsTitle": "Top contributors",
+    "helpedCount": "{count} helped",
+    "privacyTitle": "Protect your privacy",
+    "privacyBody": "Never share OTPs or passwords, even with people who say they’re from SafeMate."
+  },
+  "reportForm": {
+    "backToCommunity": "Back to community",
+    "eyebrow": "Community report",
+    "title": "Report a scam",
+    "subtitle": "Your report can help someone recognize the same scam.",
+    "steps": {
+      "whatHappened": "What happened",
+      "details": "Details",
+      "review": "Review & submit"
+    },
+    "step1Title": "What happened?",
+    "step1Desc": "Share the basic details. Don’t include passwords or OTPs.",
+    "scamType": "Scam type",
+    "channel": "Channel",
+    "dateReceived": "Date received",
+    "optional": "Optional",
+    "messageOrUrl": "Message or URL",
+    "messagePlaceholder": "Paste the scam message or suspicious URL...",
+    "screenshots": "Screenshots",
+    "uploadScreenshots": "Upload screenshots",
+    "upTo3": "Up to 3 images",
+    "removeScreenshot": "Remove screenshot",
+    "uploadedScreenshotAlt": "Uploaded screenshot {index}",
+    "step2Title": "Add helpful details",
+    "step2Desc": "These details help moderators understand the report.",
+    "lostMoney": "Did you lose money?",
+    "no": "No",
+    "yes": "Yes",
+    "approxAmount": "Approximate amount",
+    "selectRange": "Select a range",
+    "amounts": {
+      "under25": "Under $25",
+      "25to100": "$25–$100",
+      "100to500": "$100–$500",
+      "over500": "Over $500"
+    },
+    "helpBoxTitle": "Act quickly to protect your funds",
+    "helpBoxBody": "If you lost money, contact your bank and local police immediately.",
+    "getHelp": "Get help",
+    "scammerIdLabel": "Scammer’s phone number / account / URL",
+    "scammerIdPlaceholder": "e.g. +855 12 *** 456",
+    "scammerIdHint": "Visible to others only after review.",
+    "askedToDoLabel": "What did they ask you to do?",
+    "askedToDoPlaceholder": "Describe the request, payment method, or pressure they used...",
+    "step3Title": "Review your report",
+    "step3Desc": "This is how it will appear after moderator approval.",
+    "previewPlaceholder": "Your message preview will appear here.",
+    "privacyCheckTitle": "Privacy check complete",
+    "privacyCheckBody": "We detected a phone number and a name. They’ll be masked before publishing.",
+    "reviewMasks": "Review masks",
+    "postAnonymously": "Post anonymously",
+    "confirmTruth": "I confirm this is a real report and contains no false accusations.",
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit report",
+    "successEyebrow": "Report received",
+    "successTitle": "Thanks! Your report is under review",
+    "successBody": "Our moderators will review the details and publish it if it meets the community guidelines.",
+    "statusSubmitted": "Submitted",
+    "statusUnderReview": "Under review",
+    "statusPublished": "Published",
+    "viewInFeed": "View in feed",
+    "analyzeAnother": "Analyze another message"
+  },
+  "reportDetail": {
+    "analysisTitle": "SafeMate analysis",
+    "analysisSubtitle": "Automated signal assessment",
+    "analysisNote": "Automated assessments may not be 100% accurate.",
+    "similarReports": "Similar reports",
+    "viewAll": "View all",
+    "discussion": "Community discussion",
+    "commentPlaceholder": "Add a helpful comment...",
+    "moderatorBadge": "Moderator",
+    "reply": "Reply",
+    "share": "Share",
+    "screenshotAlt": "Report evidence"
+  },
+  "myReports": {
+    "eyebrow": "Your contributions",
+    "title": "My Reports",
+    "subtitle": "Track reviews and see how your reports help the community.",
+    "newReport": "New report",
+    "peopleHelped": "People helped",
+    "reportsPublished": "Reports published",
+    "editResubmit": "Edit and resubmit",
+    "view": "View",
+    "rejectionReasons": {
+      "NOT_ENOUGH_INFO": "Not enough information",
+      "CANNOT_VERIFY": "Cannot verify claim",
+      "PERSONAL_DATA": "Contains personal data"
+    }
+  },
+  "moderation": {
+    "eyebrow": "Moderator demo",
+    "title": "Review queue",
+    "subtitle": "Review community submissions before they are published.",
+    "pendingCount": "{count} pending",
+    "colPreview": "Preview",
+    "colScamType": "Scam type",
+    "colAiRisk": "AI risk",
+    "colReports": "Reports",
+    "colSubmitted": "Submitted",
+    "colActions": "Actions",
+    "approve": "Approve",
+    "reject": "Reject",
+    "duplicate": "Duplicate",
+    "merge": "Merge",
+    "rejectionReasonAria": "Rejection reason",
+    "emptyTitle": "Queue cleared",
+    "emptyDesc": "There are no reports waiting for review."
+  },
+  "guide": {
+    "eyebrow": "Know the signs",
+    "title": "Scam Guide",
+    "subtitle": "Learn the patterns scammers use and how to respond safely.",
+    "calloutTitle": "Your best defense is a pause.",
+    "calloutBody": "Scammers manufacture urgency. Stop, verify the sender independently, and never share a password or OTP.",
+    "warningSigns": "Warning signs",
+    "items": {
+      "fakeBankSms": {
+        "title": "Fake bank SMS",
+        "summary": "Messages impersonating banks to steal login details.",
+        "signs": [
+          "Urgent account warnings",
+          "Links to unfamiliar domains",
+          "Requests to verify credentials"
+        ]
+      },
+      "otpTheft": {
+        "title": "OTP theft",
+        "summary": "Attempts to trick you into sharing one-time passwords.",
+        "signs": [
+          "Caller asks for an OTP",
+          "Claims to reverse a transaction",
+          "Pressure to act immediately"
+        ]
+      },
+      "investmentScams": {
+        "title": "Investment scams",
+        "summary": "High-return opportunities with little or no risk.",
+        "signs": [
+          "Guaranteed profits",
+          "Crypto payment requests",
+          "Unlicensed advisors"
+        ]
+      },
+      "fakeJobs": {
+        "title": "Fake job offers",
+        "summary": "Attractive roles designed to collect money or data.",
+        "signs": [
+          "Upfront training fees",
+          "Interview only via chat",
+          "Unrealistic pay"
+        ]
+      },
+      "lotteryPrize": {
+        "title": "Lottery & prize scams",
+        "summary": "Unexpected wins that require a fee to claim.",
+        "signs": [
+          "You never entered",
+          "Taxes paid by gift card",
+          "Limited claim window"
+        ]
+      },
+      "romanceScams": {
+        "title": "Romance scams",
+        "summary": "False relationships built to exploit trust and money.",
+        "signs": [
+          "Avoids video calls",
+          "Sudden emergency",
+          "Requests wire transfers"
+        ]
+      }
+    }
+  },
+  "quickActions": {
+    "title": "Quick actions",
+    "closeAria": "Close quick actions",
+    "startHere": "Start here",
+    "pasteAnalyze": "Paste & analyze",
+    "pasteHint": "Use copied text",
+    "checkMessage": "Check a message",
+    "checkAnotherMessage": "Check another message",
+    "checkMessageHint": "Paste text to analyze",
+    "checkLink": "Check a link",
+    "checkLinkHint": "Scan a URL",
+    "uploadScreenshot": "Upload screenshot",
+    "uploadScreenshotHint": "Read text from an image",
+    "reportScam": "Report a scam",
+    "reportScamHint": "Warn the community"
+  },
+  "toast": {
+    "pastedFromClipboard": "Pasted from clipboard",
+    "reportCopied": "Report copied",
+    "savedToHistory": "Saved to history",
+    "removedFromReports": "Removed from your reports",
+    "confirmedReport": "Thanks for confirming this report",
+    "helpfulRemoved": "Helpful vote removed",
+    "markedHelpful": "Marked as helpful",
+    "reportTextCopied": "Report text copied",
+    "reportedForReview": "Post reported for moderator review",
+    "bookmarkRemoved": "Bookmark removed",
+    "reportBookmarked": "Report bookmarked",
+    "reportSubmitted": "Report submitted",
+    "commentPosted": "Comment posted",
+    "shareLinkCopied": "Share link copied",
+    "removed": "Removed",
+    "confirmed": "Thanks for confirming",
+    "approved": "Report approved and published",
+    "rejected": "Report rejected",
+    "markedDuplicate": "Marked as duplicate",
+    "merged": "Report merged"
+  },
+  "time": {
+    "justNow": "just now",
+    "minutesAgo": "{count}m ago",
+    "hoursAgo": "{count}h ago",
+    "daysAgo": "{count}d ago",
+    "todayAt": "Today, {time}",
+    "yesterdayAt": "Yesterday, {time}",
+    "yesterday": "Yesterday"
+  }
+}
