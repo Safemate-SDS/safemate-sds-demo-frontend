@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="Check suspicious messages, links, and screenshots for scam warning signs, with clear risk explanations, safety tips, and a history of past checks."
+    />
+    <link rel="icon" href="%sveltekit.assets%/favicon.png" />
+    <title>SafeMate — AI Scam Detection</title>
+    <script>
+      try {
+        var savedTheme = sessionStorage.getItem("safemate-theme");
+        var theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+        document.documentElement.dataset.theme = theme;
+        document.documentElement.style.colorScheme = theme;
+
+        var savedLang = sessionStorage.getItem("safemate-language");
+        var lang =
+          savedLang === "km" || savedLang === "en"
+            ? savedLang
+            : navigator.language && navigator.language.toLowerCase().startsWith("km")
+              ? "km"
+              : "en";
+        document.documentElement.lang = lang;
+      } catch (e) {}
+    </script>
+    %sveltekit.head%
+  </head>
+  <body>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

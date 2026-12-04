@@ -1,6 +1,7 @@
 node_modules/
 dist/
 build/
+.svelte-kit/
 .cache/
 .env*
 .vite/
