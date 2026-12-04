@@ -1,0 +1,10 @@
+{
+  "description": "Check suspicious messages, links, and screenshots for scam warning signs, with clear risk explanations, safety tips, and a history of past checks.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

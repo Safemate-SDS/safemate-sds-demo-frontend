@@ -1,1 +1,0 @@
-# safemate-sds-demo-frontend
