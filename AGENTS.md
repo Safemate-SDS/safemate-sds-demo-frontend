@@ -1,37 +1,63 @@
-# figma-make-app
+# SafeMate — Scam Detection Frontend (`safemate-sds-frontend`)
 
-React + Vite + Tailwind CSS project running inside Figma Make.
+Svelte 5 + SvelteKit + TypeScript + Tailwind CSS v4 frontend for SafeMate AI scam detection.
 
-## Development Server
+## Development Server & Scripts
 
-A Vite development server is **already running** on `$PORT` (default 8443). You don't need to start it manually.
+- `pnpm dev` — Vite dev server on `$PORT` (default `8443`, `strictPort: true` configured in `vite.config.ts`)
+- `pnpm check` — Runs `svelte-kit sync && svelte-check --tsconfig ./tsconfig.json`
+- `pnpm build` — Builds SSR + client production bundle via `vite build`
+- `pnpm preview` — Serves the production build on `$PORT` (default `8443`)
 
-- Preview URL: The user can access the running app through the preview panel
-- Hot reload: Changes to source files are reflected immediately
+Hot reload reflects source changes immediately. If global CSS rules in `src/app.css` appear stale in dev mode, restart the dev server.
 
 ## Project Structure
 
-This is the canonical project structure. Start with task-relevant files below. Only follow imports or inspect other files when required, when a documented path is missing, or when the repository contradicts this guide.
+This is the canonical project structure. Start with task-relevant files below; only inspect other files when required or when the repository contradicts this guide.
 
-- `src/main.tsx` - React entrypoint; imports `src/index.css` and mounts `src/App.tsx` into the `#root` element
-- `src/App.tsx` - Primary application component and the usual starting point for UI work
-- `src/index.css` - Global CSS entrypoint and Tailwind CSS v4 import
-- `index.html` - Vite HTML shell containing the `#root` element and loading `src/main.tsx`
-- `package.json` - Project dependencies and the Vite build, development, preview, and formatting scripts
-- `vite.config.ts` - Vite configuration with React, Tailwind CSS v4, and Figma Make plugins plus the `@` alias for `src`
-- `.mise.toml` - Toolchain versions for Node.js and pnpm
+- `src/app.html` — HTML shell with pre-paint `<script>` applying `data-theme` and `lang` from `sessionStorage` before first paint
+- `src/app.css` — Tailwind CSS v4 (`@import "tailwindcss";`), Google Fonts (`Inter`, `Kantumruy Pro`, `Noto Sans Khmer`), `@theme` tokens, Sentinel Dark/Light CSS variables, component styles, and `html[lang="km"]` rules
+- `src/routes/+layout.svelte` — Global shell (`Navbar`, `MobileNav`, `QuickActionsFab`, `AccountModals`, `Toast`, `BackgroundResultToast`), `lang`/`data-theme` sync, and client hydration of `authStore`
+- `src/routes/+page.svelte` — Primary Analyze input page (`message`, `url`, `screenshot`) with `QuotaBar`
+- `src/routes/analysis/[id]/+page.svelte` — URL-driven full-screen analysis overlay (polls `api.getAnalysis(id)` while `PENDING` or `RUNNING`)
+- `src/routes/result/[id]/+page.ts` — `307` redirect to `/analysis/[id]`
+- `src/routes/history/+page.svelte` — Past analyses history view
+- `src/routes/community/+page.svelte` — Community scam feed
+- `src/routes/community/report/+page.svelte` — Community scam report submission form
+- `src/routes/community/report/[id]/+page.svelte` — Community report detail & comments
+- `src/routes/my-reports/+page.svelte` — User's submitted reports
+- `src/routes/moderation/+page.svelte` — Moderator review queue (demo)
+- `src/routes/guide/+page.svelte` — Scam Guide educational cards
+- `src/lib/api/` — Typed API layer (`types.ts`, `index.ts` exporting `api`, `mock.ts`, `http.ts`); swap `mockApi` for `httpApi` in `index.ts` to connect to the REST backend
+- `src/lib/state/` — Svelte 5 rune stores (`app.svelte.ts`, `auth.svelte.ts`, `theme.svelte.ts`)
+- `src/lib/i18n/` — Runes-based i18n store (`index.svelte.ts`) and translation dictionaries (`locales/en.json`, `locales/km.json`)
+- `src/lib/components/` — Domain-grouped components (`account/`, `analysis/`, `community/`, `guide/`, `history/`, `layout/`, `quick-actions/`)
+- `static/` — Static assets (`favicon.png`, `safemate-logo.png` for Light mode, `safemate-logo-dark.png` for Dark mode)
+- `package.json` — Dependencies, scripts, and `#lib/*` subpath imports
+- `vite.config.ts` — Vite 8, Tailwind CSS v4, and SvelteKit configuration (note `svelte.config.js` is not used)
+- `tsconfig.json` — Strict TypeScript configuration extending `$app/tsconfig`
+- `.mise.toml` — Toolchain versions
 
-## Dependencies
+## Dependencies & Stack Conventions
 
-- Runtime: React 19 and React DOM 19
-- Styling: Tailwind CSS v4 with the `@tailwindcss/vite` plugin
-- Build tooling: Vite 8, TypeScript 5.7, and `@vitejs/plugin-react`
-- Formatting: oxfmt
+- **Runtime & Framework**: `svelte@^5.60.2`, `@sveltejs/kit@^3.5.0`, `@sveltejs/adapter-auto@^9.0.0`, `typescript@^6.0.3`
+- **Styling & UI**: `tailwindcss@^4.3.5`, `@tailwindcss/vite@^4.3.5`, `bits-ui@^2.23.0`, `@lucide/svelte@^1.87.0`, `@internationalized/date@^3.8.1`
+- **Subpath imports**: Use `#lib/api` and `#lib/*` (configured in `package.json` `"imports"`), not `$lib/*`.
+- **Svelte 5 runes**: Use `$state`, `$derived`, `$effect`, `$props`, and `{@render ...}` snippets. Avoid `$effect` blocks that both read and write the same `$state`; use `onMount` for one-time browser initialization and window listeners.
+- **SvelteKit 3 APIs**: Import `browser` from `$app/env`, `page` from `$app/state`, and use `goto(url, { replace, reset })` (`GotoOptions` in SvelteKit 3).
+- **Data vs UI**: Keep mock data and polling behind `src/lib/api/`; UI consumes risk/flag/advice codes and translates them via `t(...)` in `src/lib/i18n/index.svelte.ts`.
 
-## Styling
+## Styling ("Sentinel" Design System)
 
-This project uses **Tailwind CSS v4** through the `@tailwindcss/vite` plugin configured in `vite.config.ts`. `src/index.css` imports Tailwind with `@import 'tailwindcss';`. Use Tailwind utility classes directly in JSX and put global CSS or Tailwind v4 theme customization in `src/index.css`. This scaffold does not need a Tailwind config file or PostCSS config.
+This project uses **Tailwind CSS v4** via `@tailwindcss/vite` imported in `src/app.css` with `@import "tailwindcss";` (no Tailwind or PostCSS config files needed). Keep global CSS `@import` statements first, and place global element resets/defaults inside `@layer base { ... }` so `@layer utilities` classes continue to take precedence.
 
-`src/main.tsx` imports `src/index.css`, so global font wiring belongs in `src/index.css`. Keep CSS `@import` statements first, then add any `@font-face` rules and font-family defaults there.
+- **Themes**: Sentinel Dark is the default (`--bg: #0a0f1a`, `--surface: #121a2b`, `--border: #1f2a44`, `--text: #e6edf7`, `--muted: #8b98b5`, `--primary: #22d3ee`, `--primary-ink: #04202a`); Light mode overrides tokens under `html[data-theme="light"]`.
+- **Logos**: `BrandLogo.svelte` renders both `/safemate-logo-dark.png` and `/safemate-logo.png`, switching via CSS on `html[data-theme="light"]` to prevent SSR hydration mismatches or flashes.
+- **Risk colors**: Reserve `--risk-safe` (`#34d399`), `--risk-suspicious` (`#fbbf24`), `--risk-dangerous` (`#f43f5e`), and `--risk-unknown` (`#8b98b5`) strictly for risk and verdict semantics.
+- **Khmer (`km`) typography**: Uses `Kantumruy Pro` / `Noto Sans Khmer` with `line-height: 1.7` on prose (`html[lang="km"]`), no italics, no letter-spacing, and flexible button/chip sizing (`white-space: normal; height: auto`) so Khmer glyphs never clip.
 
-Tailwind emits utility classes in `@layer utilities`, and CSS outside any cascade layer overrides every layer regardless of specificity. Put global element styles, such as resets and defaults for `body`, headings, `button`, or `input`, inside `@layer base { ... }` so utility classes on those elements still apply. Tailwind's Preflight already applies `box-sizing: border-box`, removes default margins, and sets `font: inherit` on form controls, so do not repeat those rules.
+## Accounts, Quotas & Quick Actions
+
+- **Quotas (`src/lib/state/auth.svelte.ts`)**: Guests receive `1` analysis per input type (`message`, `url`, `screenshot`). Registered accounts use the Normal plan with `3` analyses per input type per local calendar day (persisted in `localStorage`); higher plans are displayed as `Coming soon`.
+- **Navbar Menu (`src/lib/components/layout/Navbar.svelte`)**: Includes account/plan status, `My Reports`, `Moderator`, `Try Telegram bot`, `Download app (Android, iOS)`, Theme/Language settings, and `Sign out`.
+- **Quick Actions FAB (`src/lib/components/quick-actions/QuickActionsFab.svelte`)**: Always renders 4 actions (`Check a message`, `Upload screenshot`, `Check a link`, `Report a scam`). Supports viewport-clamped dragging with edge-aware menu flipping on desktop (`> 760px`), stays docked in the bottom bar on mobile (`<= 760px`), and plays an infinite float/pulse idle animation until the user interacts with it.
