@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import { History, Search } from "@lucide/svelte";
   import type { RiskLevel } from "#lib/api";
   import HistoryRow from "#lib/components/history/HistoryRow.svelte";
@@ -72,7 +73,7 @@
         </span>
         <h2>{t("history.emptyTitle")}</h2>
         <p>{t("history.emptyDesc")}</p>
-        <a class="button primary" href="/">{t("history.emptyCta")}</a>
+        <a class="button primary" href={resolve("/")}>{t("history.emptyCta")}</a>
       </div>
     {/if}
   </section>

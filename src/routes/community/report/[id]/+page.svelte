@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import {
     ArrowLeft,
@@ -77,7 +78,7 @@
 
 {#if report}
   <div class="container page report-detail-page">
-    <a class="back-link" href="/community">
+    <a class="back-link" href={resolve("/community")}>
       <ArrowLeft size={14} /> {t("reportForm.backToCommunity")}
     </a>
 
@@ -139,7 +140,7 @@
     <section class="similar-section">
       <div class="section-title-row">
         <h2>{t("reportDetail.similarReports")}</h2>
-        <a href="/community">
+        <a href={resolve("/community")}>
           {t("reportDetail.viewAll")} <ArrowRight size={14} />
         </a>
       </div>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/env";
   import { goto } from "$app/navigation";
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import {
     AlertTriangle,
@@ -348,7 +349,7 @@
         <span>
           <CheckCircle2 size={13} /> {t("overlay.savedToHistory")}
         </span>
-        <button type="button" onclick={() => void goto("/history")}>
+        <button type="button" onclick={() => void goto(resolve("/history"))}>
           {t("overlay.viewInHistory")}
         </button>
       </div>

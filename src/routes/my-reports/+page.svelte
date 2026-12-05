@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import { AlertTriangle, Eye, FileEdit, Megaphone } from "@lucide/svelte";
   import StatCard from "#lib/components/community/StatCard.svelte";
   import StatusBadge from "#lib/components/community/StatusBadge.svelte";
@@ -25,7 +26,7 @@
       <h1>{t("myReports.title")}</h1>
       <p>{t("myReports.subtitle")}</p>
     </div>
-    <a class="button primary" href="/community/report">
+    <a class="button primary" href={resolve("/community/report")}>
       <Megaphone size={16} /> {t("myReports.newReport")}
     </a>
   </div>
@@ -65,7 +66,7 @@
               <FileEdit size={14} /> {t("myReports.editResubmit")}
             </button>
           {:else}
-            <a class="button ghost" href={`/community/report/${encodeURIComponent(report.id)}`}>
+            <a class="button ghost" href={resolve("/community/report/[id]", { id: report.id })}>
               <Eye size={14} /> {t("myReports.view")}
             </a>
           {/if}

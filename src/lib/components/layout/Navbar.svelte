@@ -1,5 +1,7 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
+  import { stripBase } from "#lib/paths.ts";
   import {
     Bot,
     CircleUserRound,
@@ -22,7 +24,7 @@
   let wrapEl = $state<HTMLDivElement | null>(null);
   let triggerEl = $state<HTMLButtonElement | null>(null);
 
-  const pathname = $derived(page.url.pathname);
+  const pathname = $derived(stripBase(page.url.pathname));
 
   function closeMenu(restoreFocus = false) {
     menuOpen = false;
@@ -58,23 +60,27 @@
 
 <header class="navbar">
   <div class="nav-inner">
-    <a href="/" class="brand" aria-label={t("nav.homeAria")}>
+    <a href={resolve("/")} class="brand" aria-label={t("nav.homeAria")}>
       <BrandLogo />
     </a>
 
     <nav class="desktop-nav" aria-label={t("nav.mainAria")}>
-      <a href="/" class:active={pathname === "/"} aria-current={pathname === "/" ? "page" : undefined}>
+      <a
+        href={resolve("/")}
+        class:active={pathname === "/"}
+        aria-current={pathname === "/" ? "page" : undefined}
+      >
         {t("nav.analyze")}
       </a>
       <a
-        href="/history"
+        href={resolve("/history")}
         class:active={pathname.startsWith("/history")}
         aria-current={pathname.startsWith("/history") ? "page" : undefined}
       >
         {t("nav.history")}
       </a>
       <a
-        href="/community"
+        href={resolve("/community")}
         class:active={pathname.startsWith("/community")}
         aria-current={pathname.startsWith("/community") ? "page" : undefined}
       >
@@ -82,7 +88,7 @@
         <span class="new-dot" aria-label={t("nav.newReportsAria")}></span>
       </a>
       <a
-        href="/guide"
+        href={resolve("/guide")}
         class:active={pathname.startsWith("/guide")}
         aria-current={pathname.startsWith("/guide") ? "page" : undefined}
       >
@@ -153,10 +159,10 @@
             >
               <Crown size={16} /> {t("nav.planUsage")}
             </button>
-            <a href="/my-reports" role="menuitem" onclick={() => closeMenu(false)}>
+            <a href={resolve("/my-reports")} role="menuitem" onclick={() => closeMenu(false)}>
               <FileSearch size={16} /> {t("nav.myReports")}
             </a>
-            <a href="/moderation" role="menuitem" onclick={() => closeMenu(false)}>
+            <a href={resolve("/moderation")} role="menuitem" onclick={() => closeMenu(false)}>
               <ShieldCheck size={16} /> {t("nav.moderator")} <span>{t("nav.demoBadge")}</span>
             </a>
 

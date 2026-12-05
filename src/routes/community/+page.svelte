@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import { Check, ChevronDown, Megaphone, Search, UsersRound } from "@lucide/svelte";
   import { Select } from "bits-ui";
   import type { Report } from "#lib/api";
@@ -65,7 +66,7 @@
       <h1>{t("community.title")}</h1>
       <p>{t("community.subtitle")}</p>
     </div>
-    <a href="/community/report" class="button primary report-cta">
+    <a href={resolve("/community/report")} class="button primary report-cta">
       <Megaphone size={17} /> {t("community.reportCta")}
     </a>
   </div>

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/env";
   import { page } from "$app/state";
+  import { stripBase } from "#lib/paths.ts";
   import {
     Image,
     Link2,
@@ -78,7 +79,7 @@
   let lastScroll = 0;
   let suppressNextClick = false;
 
-  const pathname = $derived(page.url.pathname);
+  const pathname = $derived(stripBase(page.url.pathname));
   const formOpen = $derived(pathname === "/community/report");
   const overlayOpen = $derived(pathname.startsWith("/analysis/") || pathname.startsWith("/result/"));
   const hidden = $derived(formOpen || overlayOpen || keyboardOpen || scrollHidden);

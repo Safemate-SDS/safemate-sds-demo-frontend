@@ -1,5 +1,7 @@
 import { browser } from "$app/env";
 import { goto } from "$app/navigation";
+import { resolve } from "$app/paths";
+import { stripBase, withBase } from "#lib/paths.ts";
 import {
   api,
   type AnalysisResult,
@@ -51,10 +53,11 @@ class AppState {
   );
 
   setOverlayReturnPath(path: string | null) {
-    this.overlayReturnPath = path;
+    const normalized = path ? stripBase(path) : null;
+    this.overlayReturnPath = normalized;
     if (!browser) return;
     try {
-      if (path) sessionStorage.setItem(this.returnStorageKey, path);
+      if (normalized) sessionStorage.setItem(this.returnStorageKey, normalized);
       else sessionStorage.removeItem(this.returnStorageKey);
     } catch {
       // Ignore storage errors.
@@ -121,7 +124,7 @@ class AppState {
       created = await api.analyzeText(payload.content);
     }
     authStore.consume(payload.kind);
-    await goto(`/analysis/${encodeURIComponent(created.id)}`);
+    await goto(resolve("/analysis/[id]", { id: created.id }));
     return created;
   }
 
@@ -182,26 +185,26 @@ class AppState {
 
   openQuickAnalyze(draft: Omit<AnalyzeQuickDraft, "nonce">) {
     this.analyzeQuickDraft = { ...draft, nonce: crypto.randomUUID() };
-    void goto("/");
+    void goto(resolve("/"));
   }
 
   openReportWithPrefill(prefill?: ReportPrefillDraft) {
     this.reportPrefill = prefill;
-    void goto("/community/report");
+    void goto(resolve("/community/report"));
   }
 
   async closeAnalysisOverlay() {
-    const target = this.overlayReturnPath;
+    const target = this.overlayReturnPath ? stripBase(this.overlayReturnPath) : null;
     this.setOverlayReturnPath(null);
     if (target && !target.startsWith("/analysis") && !target.startsWith("/result")) {
-      await goto(target);
+      await goto(withBase(target));
       return;
     }
     if (browser && window.history.length > 1 && document.referrer.startsWith(window.location.origin)) {
       window.history.back();
       return;
     }
-    await goto("/history");
+    await goto(resolve("/history"));
   }
 }
 

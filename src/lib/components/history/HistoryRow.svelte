@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import {
     AlertTriangle,
     ArrowRight,
@@ -19,7 +20,7 @@
 </script>
 
 <a
-  href={`/analysis/${encodeURIComponent(check.id)}`}
+  href={resolve("/analysis/[id]", { id: check.id })}
   class="history-row"
   onclick={() => {
     appState.setOverlayReturnPath("/history");

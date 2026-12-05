@@ -1,6 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/env";
   import { page } from "$app/state";
+  import { stripBase } from "#lib/paths.ts";
   import AccountModals from "#lib/components/account/AccountModals.svelte";
   import BackgroundResultToast from "#lib/components/layout/BackgroundResultToast.svelte";
   import MobileNav from "#lib/components/layout/MobileNav.svelte";
@@ -14,8 +15,9 @@
 
   let { children } = $props();
 
+  const pathname = $derived(stripBase(page.url.pathname));
   const overlayActive = $derived(
-    page.url.pathname.startsWith("/analysis/") || page.url.pathname.startsWith("/result/"),
+    pathname.startsWith("/analysis/") || pathname.startsWith("/result/"),
   );
 
   $effect(() => {

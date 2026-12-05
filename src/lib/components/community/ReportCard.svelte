@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import {
     AlertTriangle,
     Bookmark,
@@ -138,7 +139,7 @@
   {#if previewOnly}
     <p class="report-message">“{report.message}”</p>
   {:else}
-    <a href={`/community/report/${encodeURIComponent(report.id)}`} class="report-message">
+    <a href={resolve("/community/report/[id]", { id: report.id })} class="report-message">
       “{report.message}”
     </a>
   {/if}
@@ -184,7 +185,7 @@
           <MessageCircle size={15} /> {t("community.comment")}
         </span>
       {:else}
-        <a class="report-action" href={`/community/report/${encodeURIComponent(report.id)}`}>
+        <a class="report-action" href={resolve("/community/report/[id]", { id: report.id })}>
           <MessageCircle size={15} /> {t("community.comment")}
         </a>
       {/if}

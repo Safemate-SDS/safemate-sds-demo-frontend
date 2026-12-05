@@ -1,6 +1,7 @@
+import { resolve } from "$app/paths";
 import { redirect } from "@sveltejs/kit";
 import type { PageLoad } from "./$types";
 
 export const load: PageLoad = ({ params }) => {
-  throw redirect(307, `/analysis/${encodeURIComponent(params.id)}`);
+  throw redirect(307, resolve("/analysis/[id]", { id: params.id }));
 };

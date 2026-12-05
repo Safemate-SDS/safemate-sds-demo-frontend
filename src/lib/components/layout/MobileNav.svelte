@@ -1,18 +1,24 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import { page } from "$app/state";
   import { FileSearch, History, Shield, UsersRound } from "@lucide/svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
+  import { stripBase } from "#lib/paths.ts";
 
-  const pathname = $derived(page.url.pathname);
+  const pathname = $derived(stripBase(page.url.pathname));
 </script>
 
 <nav class="mobile-nav" aria-label={t("nav.mobileAria")}>
-  <a href="/" class:active={pathname === "/"} aria-current={pathname === "/" ? "page" : undefined}>
+  <a
+    href={resolve("/")}
+    class:active={pathname === "/"}
+    aria-current={pathname === "/" ? "page" : undefined}
+  >
     <Shield size={21} />
     <span>{t("nav.analyze")}</span>
   </a>
   <a
-    href="/history"
+    href={resolve("/history")}
     class:active={pathname.startsWith("/history")}
     aria-current={pathname.startsWith("/history") ? "page" : undefined}
   >
@@ -21,7 +27,7 @@
   </a>
   <span class="fab-nav-slot" aria-hidden="true"></span>
   <a
-    href="/community"
+    href={resolve("/community")}
     class:active={pathname.startsWith("/community")}
     aria-current={pathname.startsWith("/community") ? "page" : undefined}
   >
@@ -32,7 +38,7 @@
     <span>{t("nav.community")}</span>
   </a>
   <a
-    href="/guide"
+    href={resolve("/guide")}
     class:active={pathname.startsWith("/guide")}
     aria-current={pathname.startsWith("/guide") ? "page" : undefined}
   >

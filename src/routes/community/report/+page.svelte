@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { resolve } from "$app/paths";
   import {
     ArrowLeft,
     ArrowRight,
@@ -136,14 +137,14 @@
       </div>
 
       <div class="success-actions">
-        <a class="button primary" href="/community">{t("reportForm.viewInFeed")}</a>
-        <a class="button secondary" href="/">{t("reportForm.analyzeAnother")}</a>
+        <a class="button primary" href={resolve("/community")}>{t("reportForm.viewInFeed")}</a>
+        <a class="button secondary" href={resolve("/")}>{t("reportForm.analyzeAnother")}</a>
       </div>
     </div>
   </div>
 {:else}
   <div class="container page report-form-page">
-    <a class="back-link" href="/community">
+    <a class="back-link" href={resolve("/community")}>
       <ArrowLeft size={14} /> {t("reportForm.backToCommunity")}
     </a>
 
@@ -265,7 +266,7 @@
               <p>
                 <strong>{t("reportForm.helpBoxTitle")}</strong>
                 {t("reportForm.helpBoxBody")}
-                <a href="/guide">{t("reportForm.getHelp")}</a>
+                <a href={resolve("/guide")}>{t("reportForm.getHelp")}</a>
               </p>
             </div>
           {/if}
