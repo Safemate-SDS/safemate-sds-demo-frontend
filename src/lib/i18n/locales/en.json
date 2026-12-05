@@ -21,7 +21,6 @@
     "demoBadge": "demo",
     "tryTelegramBot": "Try Telegram bot",
     "downloadApp": "Download app (Android, iOS)",
-    "replayIntro": "Replay intro",
     "settings": "Settings",
     "lightMode": "Light mode",
     "darkMode": "Dark mode",
@@ -623,47 +622,5 @@
     "todayAt": "Today, {time}",
     "yesterdayAt": "Yesterday, {time}",
     "yesterday": "Yesterday"
-  },
-  "welcome": {
-    "pageTitle": "Welcome to SafeMate",
-    "skip": "Skip",
-    "next": "Next",
-    "back": "Back",
-    "start": "Start checking",
-    "stepLive": "Step {step} of {total}",
-    "progressAria": "Onboarding progress",
-    "stepDotAria": "Step {step}: {title}",
-    "step1": {
-      "title": "Scams look real",
-      "body": "Fake bank texts, prizes, and job offers arrive every day. One tap on a bad link can cost you.",
-      "smsLead": "Your bank account is suspended. Verify now: ",
-      "smsLink": "abc-bank-secure.xyz",
-      "prizeText": "Congratulations! You won a $500 reward. Claim now",
-      "senderBank": "Bank Alert",
-      "senderPrize": "Reward Notice"
-    },
-    "step2": {
-      "title": "SafeMate scans it for you",
-      "body": "Paste a message, link, or screenshot. We check scam patterns, AI signals, and link safety.",
-      "msgLead": "Your ",
-      "msgBank": "bank account",
-      "msgMid": " is ",
-      "msgUrgency": "suspended",
-      "msgTail": ". Verify now: ",
-      "msgDomain": "abc-bank-secure.xyz",
-      "chips": {
-        "patterns": "Scam patterns",
-        "ai": "AI model",
-        "link": "Link check"
-      }
-    },
-    "step3": {
-      "title": "Know before you act",
-      "body": "Get a clear verdict, the reasons, and what to do next. Never share your OTP or password.",
-      "verdict": "Likely a scam",
-      "advice1": "Don't click the link",
-      "advice2": "Don't share your OTP",
-      "advice3": "Contact your bank through its official app"
-    }
   }
 }

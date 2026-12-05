@@ -7,7 +7,6 @@
     FileSearch,
     Globe2,
     LogOut,
-    RotateCcw,
     ShieldCheck,
     Smartphone,
     UserPlus,
@@ -159,9 +158,6 @@
             </a>
             <a href="/moderation" role="menuitem" onclick={() => closeMenu(false)}>
               <ShieldCheck size={16} /> {t("nav.moderator")} <span>{t("nav.demoBadge")}</span>
-            </a>
-            <a href="/welcome" role="menuitem" onclick={() => closeMenu(false)}>
-              <RotateCcw size={16} /> {t("nav.replayIntro")}
             </a>
 
             <div class="avatar-menu-divider" role="separator"></div>
