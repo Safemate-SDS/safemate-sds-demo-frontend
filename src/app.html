@@ -13,7 +13,12 @@
     <script>
       try {
         var savedTheme = sessionStorage.getItem("safemate-theme");
-        var theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
+        var isWelcome = window.location.pathname.indexOf("/welcome") === 0;
+        var theme = isWelcome
+          ? "dark"
+          : savedTheme === "light" || savedTheme === "dark"
+            ? savedTheme
+            : "dark";
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
 

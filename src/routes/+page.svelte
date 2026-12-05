@@ -1,5 +1,7 @@
 <script lang="ts">
   import { browser } from "$app/env";
+  import { goto } from "$app/navigation";
+  import { onMount } from "svelte";
   import {
     ArrowRight,
     BriefcaseBusiness,
@@ -19,6 +21,7 @@
   import QuotaBar from "#lib/components/account/QuotaBar.svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
   import { appState } from "#lib/state/app.svelte.ts";
+  import { introStore } from "#lib/state/intro.svelte.ts";
 
   const dangerousMessage =
     "URGENT: Your bank account has been suspended. Verify now at http://abc-bank-secure.xyz or it will be closed in 24h.";
@@ -64,6 +67,13 @@
   let lastQuickNonce = "";
 
   const formattedLength = $derived(value.length.toLocaleString("en-US"));
+  const introReady = $derived(introStore.checked && introStore.seen);
+
+  onMount(() => {
+    if (!introStore.checkSeen()) {
+      void goto("/welcome", { replace: true });
+    }
+  });
 
   $effect(() => {
     appState.activeAnalyzeTab = tab;
@@ -143,6 +153,9 @@
   }
 </script>
 
+{#if !introReady}
+  <div class="welcome-splash" aria-busy="true"></div>
+{:else}
 <div class="hero-wrap">
   <section class="hero container">
     <div class="eyebrow">
@@ -312,3 +325,4 @@
     <ShieldAlert size={15} /> {t("analyze.disclaimer")}
   </p>
 </div>
+{/if}

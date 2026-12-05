@@ -14,6 +14,7 @@
 
   let { children } = $props();
 
+  const isWelcomeRoute = $derived(page.url.pathname.startsWith("/welcome"));
   const overlayActive = $derived(
     page.url.pathname.startsWith("/analysis/") || page.url.pathname.startsWith("/result/"),
   );
@@ -30,8 +31,9 @@
 
   $effect(() => {
     if (!browser) return;
-    document.documentElement.dataset.theme = themeStore.theme;
-    document.documentElement.style.colorScheme = themeStore.theme;
+    const effectiveTheme = isWelcomeRoute ? "dark" : themeStore.theme;
+    document.documentElement.dataset.theme = effectiveTheme;
+    document.documentElement.style.colorScheme = effectiveTheme;
   });
 
   $effect(() => {
@@ -44,13 +46,17 @@
 </script>
 
 <div class="app">
-  <Navbar />
+  {#if !isWelcomeRoute}
+    <Navbar />
+  {/if}
   <main>
     {@render children()}
   </main>
-  <MobileNav />
-  <QuickActionsFab />
-  <AccountModals />
-  <Toast />
-  <BackgroundResultToast />
+  {#if !isWelcomeRoute}
+    <MobileNav />
+    <QuickActionsFab />
+    <AccountModals />
+    <Toast />
+    <BackgroundResultToast />
+  {/if}
 </div>
