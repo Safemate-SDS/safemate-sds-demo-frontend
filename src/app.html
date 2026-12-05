@@ -1,35 +1,53 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <meta
-      name="description"
-      content="Check suspicious messages, links, and screenshots for scam warning signs, with clear risk explanations, safety tips, and a history of past checks."
-    />
-    <link rel="icon" href="%sveltekit.assets%/favicon.png" />
-    <title>SafeMate — AI Scam Detection</title>
-    <script>
-      try {
-        var savedTheme = sessionStorage.getItem("safemate-theme");
-        var theme = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "dark";
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
 
-        var savedLang = sessionStorage.getItem("safemate-language");
-        var lang =
-          savedLang === "km" || savedLang === "en"
-            ? savedLang
-            : navigator.language && navigator.language.toLowerCase().startsWith("km")
-              ? "km"
-              : "en";
-        document.documentElement.lang = lang;
-      } catch (e) {}
-    </script>
-    %sveltekit.head%
-  </head>
-  <body>
-    <div style="display: contents">%sveltekit.body%</div>
-  </body>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description"
+    content="Check suspicious messages, links, and screenshots for scam warning signs, with clear risk explanations, safety tips, and a history of past checks." />
+  <meta property="og:title" content="SafeMate - AI-Powered Scam Detection" />
+  <meta property="og:description"
+    content="Check before you trust. Detect suspicious messages, links, and scams with SafeMate." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/images/safemate-og.png" />
+  <meta property="og:image:width" content="1536" />
+  <meta property="og:image:height" content="1024" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt"
+    content="SafeMate AI-powered scam detection shield and assistant flagging a phishing message and showing Safe &amp; Secure status" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SafeMate - AI-Powered Scam Detection" />
+  <meta name="twitter:description"
+    content="Check before you trust. Detect suspicious messages, links, and scams with SafeMate." />
+  <meta name="twitter:image" content="/images/safemate-og.png" />
+  <meta name="twitter:image:alt"
+    content="SafeMate AI-powered scam detection shield and assistant flagging a phishing message and showing Safe &amp; Secure status" />
+  <link rel="icon" href="%sveltekit.assets%/favicon.png" />
+  <title>SafeMate Scam Detection</title>
+  <script>
+    try {
+      var savedTheme = sessionStorage.getItem("safemate-theme");
+      var theme = savedTheme === "dark" || savedTheme === "light" ? savedTheme : "light";
+      document.documentElement.dataset.theme = theme;
+      document.documentElement.style.colorScheme = theme;
+
+      var savedLang = sessionStorage.getItem("safemate-language");
+      var lang =
+        savedLang === "km" || savedLang === "en"
+          ? savedLang
+          : navigator.language && navigator.language.toLowerCase().startsWith("km")
+            ? "km"
+            : "en";
+      document.documentElement.lang = lang;
+    } catch (e) { }
+  </script>
+  %sveltekit.head%
+</head>
+
+<body>
+  <div style="display: contents">%sveltekit.body%</div>
+</body>
+
 </html>
