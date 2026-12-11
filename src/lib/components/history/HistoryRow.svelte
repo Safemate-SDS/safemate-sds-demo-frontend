@@ -13,7 +13,13 @@
   import { i18n, t } from "#lib/i18n/index.svelte.ts";
   import { appState } from "#lib/state/app.svelte.ts";
 
-  let { check }: { check: AnalysisResult } = $props();
+  let {
+    check,
+    returnPath = "/history",
+  }: {
+    check: AnalysisResult;
+    returnPath?: string;
+  } = $props();
 
   const riskClass = $derived(riskToClass(check.riskLevel));
   const timeLabel = $derived(i18n.formatTimestamp(check.createdAt));
@@ -23,7 +29,7 @@
   href={resolve("/analysis/[id]", { id: check.id })}
   class="history-row"
   onclick={() => {
-    appState.setOverlayReturnPath("/history");
+    appState.setOverlayReturnPath(returnPath);
   }}
 >
   <span class={`history-status ${riskClass}`}>

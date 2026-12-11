@@ -138,7 +138,7 @@
 
       <div class="success-actions">
         <a class="button primary" href={resolve("/community")}>{t("reportForm.viewInFeed")}</a>
-        <a class="button secondary" href={resolve("/")}>{t("reportForm.analyzeAnother")}</a>
+        <a class="button secondary" href={resolve("/analyze")}>{t("reportForm.analyzeAnother")}</a>
       </div>
     </div>
   </div>

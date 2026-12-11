@@ -103,7 +103,7 @@ class AppState {
 
   async startAnalysis(
     payload: { kind: InputKind; content: string; file?: File; imageUrl?: string },
-    returnPath = "/",
+    returnPath = "/analyze",
   ): Promise<AnalysisResult | null> {
     if (!authStore.canAnalyze(payload.kind)) {
       if (authStore.isRegistered) {
@@ -185,7 +185,7 @@ class AppState {
 
   openQuickAnalyze(draft: Omit<AnalyzeQuickDraft, "nonce">) {
     this.analyzeQuickDraft = { ...draft, nonce: crypto.randomUUID() };
-    void goto(resolve("/"));
+    void goto(resolve("/analyze"));
   }
 
   openReportWithPrefill(prefill?: ReportPrefillDraft) {
@@ -204,7 +204,7 @@ class AppState {
       window.history.back();
       return;
     }
-    await goto(resolve("/history"));
+    await goto(resolve(authStore.isRegistered ? "/history" : "/analyze"));
   }
 }
 

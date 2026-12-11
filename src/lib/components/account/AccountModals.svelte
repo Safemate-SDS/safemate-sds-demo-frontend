@@ -87,7 +87,7 @@
 
   async function copyTelegramHandle() {
     try {
-      await navigator.clipboard.writeText("@SafeMateBot");
+      await navigator.clipboard.writeText("@SafeMateScamDetectionBot");
     } catch {
       // Clipboard may be unavailable in restricted contexts.
     }
@@ -317,7 +317,7 @@
         <div class="channel-box">
           <div class="bot-handle-row">
             <span>{t("channels.telegram.handleLabel")}</span>
-            <strong>@SafeMateBot</strong>
+            <strong>@SafeMateScamDetectionBot</strong>
           </div>
           <ul class="channel-feature-list">
             <li><Check size={15} /> {t("channels.telegram.f1")}</li>
@@ -329,7 +329,7 @@
               <Copy size={15} /> {t("channels.telegram.copyHandle")}
             </button>
             <a
-              href="https://t.me/SafeMateBot"
+              href="https://t.me/SafeMateScamDetectionBot"
               target="_blank"
               rel="noopener noreferrer"
               class="button primary"

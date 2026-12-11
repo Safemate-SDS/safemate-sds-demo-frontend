@@ -8,6 +8,7 @@
     CheckCircle2,
     Clipboard,
     Ellipsis,
+    Lock,
     Megaphone,
     RefreshCw,
     X,
@@ -20,6 +21,7 @@
   import { t } from "#lib/i18n/index.svelte.ts";
   import BrandLogo from "#lib/components/layout/BrandLogo.svelte";
   import { appState } from "#lib/state/app.svelte.ts";
+  import { authStore } from "#lib/state/auth.svelte.ts";
 
   type OverlayPhase = "analyzing" | "result" | "input" | "error";
 
@@ -346,12 +348,21 @@
   {#if phase === "result" && analysis}
     <footer class="result-action-bar">
       <div class="saved-history-note">
-        <span>
-          <CheckCircle2 size={13} /> {t("overlay.savedToHistory")}
-        </span>
-        <button type="button" onclick={() => void goto(resolve("/history"))}>
-          {t("overlay.viewInHistory")}
-        </button>
+        {#if authStore.isRegistered}
+          <span>
+            <CheckCircle2 size={13} /> {t("overlay.savedToHistory")}
+          </span>
+          <button type="button" onclick={() => void goto(resolve("/history"))}>
+            {t("overlay.viewInHistory")}
+          </button>
+        {:else}
+          <span>
+            <Lock size={13} /> {t("overlay.signInToViewHistory")}
+          </span>
+          <button type="button" onclick={() => authStore.openAuthModal("register")}>
+            {t("nav.registerAccount")}
+          </button>
+        {/if}
       </div>
       <div>
         <button
@@ -381,16 +392,18 @@
               <button type="button" role="menuitem" onclick={copyReport}>
                 <Clipboard size={14} /> {t("overlay.copyReport")}
               </button>
-              <button
-                type="button"
-                role="menuitem"
-                onclick={() => {
-                  moreOpen = false;
-                  appState.toast(t("toast.savedToHistory"));
-                }}
-              >
-                <CheckCircle2 size={14} /> {t("overlay.saveToHistory")}
-              </button>
+              {#if authStore.isRegistered}
+                <button
+                  type="button"
+                  role="menuitem"
+                  onclick={() => {
+                    moreOpen = false;
+                    appState.toast(t("toast.savedToHistory"));
+                  }}
+                >
+                  <CheckCircle2 size={14} /> {t("overlay.saveToHistory")}
+                </button>
+              {/if}
             </div>
           {/if}
         </div>

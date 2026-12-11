@@ -1,7 +1,7 @@
 <script lang="ts">
   import { resolve } from "$app/paths";
   import { page } from "$app/state";
-  import { FileSearch, History, Shield, UsersRound } from "@lucide/svelte";
+  import { FileSearch, Home, Shield, UsersRound } from "@lucide/svelte";
   import { t } from "#lib/i18n/index.svelte.ts";
   import { stripBase } from "#lib/paths.ts";
 
@@ -14,16 +14,16 @@
     class:active={pathname === "/"}
     aria-current={pathname === "/" ? "page" : undefined}
   >
-    <Shield size={21} />
-    <span>{t("nav.analyze")}</span>
+    <Home size={21} />
+    <span>{t("nav.home")}</span>
   </a>
   <a
-    href={resolve("/history")}
-    class:active={pathname.startsWith("/history")}
-    aria-current={pathname.startsWith("/history") ? "page" : undefined}
+    href={resolve("/analyze")}
+    class:active={pathname.startsWith("/analyze")}
+    aria-current={pathname.startsWith("/analyze") ? "page" : undefined}
   >
-    <History size={21} />
-    <span>{t("nav.history")}</span>
+    <Shield size={21} />
+    <span>{t("nav.analyze")}</span>
   </a>
   <span class="fab-nav-slot" aria-hidden="true"></span>
   <a

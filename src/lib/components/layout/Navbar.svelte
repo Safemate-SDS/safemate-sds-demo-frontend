@@ -8,8 +8,8 @@
     Crown,
     FileSearch,
     Globe2,
+    History,
     LogOut,
-    ShieldCheck,
     Smartphone,
     UserPlus,
   } from "@lucide/svelte";
@@ -70,14 +70,14 @@
         class:active={pathname === "/"}
         aria-current={pathname === "/" ? "page" : undefined}
       >
-        {t("nav.analyze")}
+        {t("nav.home")}
       </a>
       <a
-        href={resolve("/history")}
-        class:active={pathname.startsWith("/history")}
-        aria-current={pathname.startsWith("/history") ? "page" : undefined}
+        href={resolve("/analyze")}
+        class:active={pathname.startsWith("/analyze")}
+        aria-current={pathname.startsWith("/analyze") ? "page" : undefined}
       >
-        {t("nav.history")}
+        {t("nav.analyze")}
       </a>
       <a
         href={resolve("/community")}
@@ -159,11 +159,13 @@
             >
               <Crown size={16} /> {t("nav.planUsage")}
             </button>
+            {#if authStore.isRegistered}
+              <a href={resolve("/history")} role="menuitem" onclick={() => closeMenu(false)}>
+                <History size={16} /> {t("nav.history")}
+              </a>
+            {/if}
             <a href={resolve("/my-reports")} role="menuitem" onclick={() => closeMenu(false)}>
               <FileSearch size={16} /> {t("nav.myReports")}
-            </a>
-            <a href={resolve("/moderation")} role="menuitem" onclick={() => closeMenu(false)}>
-              <ShieldCheck size={16} /> {t("nav.moderator")} <span>{t("nav.demoBadge")}</span>
             </a>
 
             <div class="avatar-menu-divider" role="separator"></div>

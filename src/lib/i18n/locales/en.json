@@ -3,6 +3,7 @@
     "homeAria": "SafeMate home",
     "mainAria": "Main navigation",
     "mobileAria": "Mobile navigation",
+    "home": "Home",
     "analyze": "Analyze",
     "history": "History",
     "community": "Community",
@@ -17,8 +18,6 @@
     "planUsage": "Plan & daily quota",
     "signOut": "Sign out",
     "myReports": "My Reports",
-    "moderator": "Moderator",
-    "demoBadge": "demo",
     "tryTelegramBot": "Try Telegram bot",
     "downloadApp": "Download app (Android, iOS)",
     "settings": "Settings",
@@ -116,6 +115,31 @@
     },
     "disclaimer": "SafeMate gives guidance, not a guarantee. Never share OTPs or passwords."
   },
+  "home": {
+    "eyebrow": "SafeMate · AI Scam Protection",
+    "title": "Check suspicious messages before you trust.",
+    "subtitle": "Spot fake bank alerts, phishing links, and scam screenshots in seconds — built for English and Khmer.",
+    "primaryCta": "Start Checking",
+    "secondaryCta": "Scam Guide",
+    "cards": {
+      "messageTitle": "Messages & Chats",
+      "messageDesc": "Check suspicious SMS, Telegram, or Messenger texts before you reply.",
+      "messageBtn": "Check a message",
+      "urlTitle": "Website Links",
+      "urlDesc": "Inspect unknown URLs before you tap or enter any personal details.",
+      "urlBtn": "Check a link",
+      "screenshotTitle": "Screenshots",
+      "screenshotDesc": "Upload a screenshot and let SafeMate read and scan the text for you.",
+      "screenshotBtn": "Upload screenshot"
+    },
+    "communityBanner": {
+      "title": "Stay ahead of new scams",
+      "desc": "See real scams reported by other users, or forward suspicious messages to @SafeMateScamDetectionBot on Telegram.",
+      "communityBtn": "Community Alerts",
+      "telegramBtn": "Try Telegram Bot"
+    },
+    "disclaimer": "SafeMate gives guidance, not a guarantee. Never share OTPs or passwords."
+  },
   "overlay": {
     "resultTopTitle": "Result",
     "closeAria": "Close",
@@ -146,6 +170,7 @@
     "disclaimer": "This is an automated assessment and may not be 100% accurate.",
     "savedToHistory": "Saved to history",
     "viewInHistory": "View in History",
+    "signInToViewHistory": "Sign in to view history",
     "analyzeAnother": "Analyze another",
     "reportAsScam": "Report as scam",
     "moreActions": "More actions",
@@ -265,7 +290,11 @@
     },
     "emptyTitle": "No checks yet",
     "emptyDesc": "Try another filter or analyze something new.",
-    "emptyCta": "Start an analysis"
+    "emptyCta": "Start an analysis",
+    "authTitle": "Sign in to view your history",
+    "authDesc": "Create a free Normal plan account or sign in to view your saved scam checks.",
+    "registerBtn": "Register free",
+    "signInBtn": "Sign in"
   },
   "community": {
     "eyebrow": "Safer together",
@@ -403,25 +432,6 @@
       "PERSONAL_DATA": "Contains personal data"
     }
   },
-  "moderation": {
-    "eyebrow": "Moderator demo",
-    "title": "Review queue",
-    "subtitle": "Review community submissions before they are published.",
-    "pendingCount": "{count} pending",
-    "colPreview": "Preview",
-    "colScamType": "Scam type",
-    "colAiRisk": "AI risk",
-    "colReports": "Reports",
-    "colSubmitted": "Submitted",
-    "colActions": "Actions",
-    "approve": "Approve",
-    "reject": "Reject",
-    "duplicate": "Duplicate",
-    "merge": "Merge",
-    "rejectionReasonAria": "Rejection reason",
-    "emptyTitle": "Queue cleared",
-    "emptyDesc": "There are no reports waiting for review."
-  },
   "guide": {
     "eyebrow": "Know the signs",
     "title": "Scam Guide",
@@ -519,14 +529,10 @@
     "shareLinkCopied": "Share link copied",
     "removed": "Removed",
     "confirmed": "Thanks for confirming",
-    "approved": "Report approved and published",
-    "rejected": "Report rejected",
-    "markedDuplicate": "Marked as duplicate",
-    "merged": "Report merged",
     "accountRegistered": "Registered on Normal plan (3 checks/day per type)",
     "signedIn": "Signed in to Normal plan",
     "signedOut": "Signed out to Guest mode",
-    "telegramCopied": "Copied @SafeMateBot",
+    "telegramCopied": "Copied @SafeMateScamDetectionBot",
     "appComingSoon": "Mobile app release coming soon"
   },
   "quota": {
@@ -599,8 +605,8 @@
       "f1": "Forward suspicious Telegram or SMS texts",
       "f2": "Send screenshots for quick OCR warning detection",
       "f3": "Works in English and Khmer",
-      "copyHandle": "Copy @SafeMateBot",
-      "openBot": "Open @SafeMateBot"
+      "copyHandle": "Copy handle",
+      "openBot": "Open in Telegram"
     },
     "download": {
       "title": "Download SafeMate App",

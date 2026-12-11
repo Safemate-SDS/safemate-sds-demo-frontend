@@ -101,13 +101,9 @@
       order = [{ ...selected, primary: true }, ...order.filter((a) => a.id !== id)];
     };
 
-    if (pathname === "/") {
+    if (pathname === "/analyze") {
       prioritize(appState.activeAnalyzeTab === "screenshot" ? "message" : "screenshot");
-    } else if (
-      pathname.startsWith("/community") ||
-      pathname === "/my-reports" ||
-      pathname === "/moderation"
-    ) {
+    } else if (pathname.startsWith("/community") || pathname === "/my-reports") {
       prioritize("report");
     } else {
       prioritize("message");
