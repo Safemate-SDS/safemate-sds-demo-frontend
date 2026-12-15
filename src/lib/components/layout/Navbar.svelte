@@ -4,6 +4,7 @@
   import { stripBase } from "#lib/paths.ts";
   import {
     Bot,
+    ChevronRight,
     CircleUserRound,
     Crown,
     FileSearch,
@@ -122,14 +123,27 @@
 
         {#if menuOpen}
           <div class="avatar-menu panel" role="menu">
-            <div class="avatar-account-box">
-              {#if authStore.user}
+            {#if authStore.user}
+              <button
+                type="button"
+                class="avatar-account-box avatar-profile-btn"
+                role="menuitem"
+                onclick={() => {
+                  closeMenu(false);
+                  authStore.openProfileModal();
+                }}
+              >
                 <div class="avatar-account-meta">
                   <strong>{authStore.user.name}</strong>
                   <span>{authStore.user.email}</span>
                 </div>
-                <span class="plan-pill normal">{t("nav.normalPlan")}</span>
-              {:else}
+                <div class="avatar-account-footer">
+                  <span class="plan-pill normal">{t("nav.normalPlan")}</span>
+                  <ChevronRight size={14} class="avatar-profile-chevron" />
+                </div>
+              </button>
+            {:else}
+              <div class="avatar-account-box">
                 <div class="avatar-account-meta">
                   <strong>{t("nav.guestAccount")}</strong>
                   <span>{t("nav.guestAllowance")}</span>
@@ -145,8 +159,8 @@
                 >
                   <UserPlus size={14} /> {t("nav.registerAccount")}
                 </button>
-              {/if}
-            </div>
+              </div>
+            {/if}
 
             <button
               type="button"

@@ -533,7 +533,8 @@
     "signedIn": "Signed in to Normal plan",
     "signedOut": "Signed out to Guest mode",
     "telegramCopied": "Copied @SafeMateScamDetectionBot",
-    "appComingSoon": "Mobile app release coming soon"
+    "appComingSoon": "Mobile app release coming soon",
+    "profileUpdated": "Profile updated"
   },
   "quota": {
     "guestTag": "Guest · 1 free per type",
@@ -619,6 +620,23 @@
       "iosBtn": "Download for iOS",
       "comingSoonBadge": "Coming soon"
     }
+  },
+  "profile": {
+    "title": "Profile Details",
+    "subtitle": "Your registered SafeMate account information and daily allowance.",
+    "nameLabel": "Full name",
+    "emailLabel": "Email address",
+    "planLabel": "Current plan",
+    "memberSinceLabel": "Member since",
+    "accountStatusLabel": "Account status",
+    "activeStatus": "Registered · Active",
+    "editName": "Edit",
+    "saveName": "Save",
+    "cancelEdit": "Cancel",
+    "nameEmptyError": "Please enter a name.",
+    "quotaTitle": "Today’s Normal plan remaining",
+    "viewPlans": "Plan & daily quota",
+    "signOut": "Sign out"
   },
   "time": {
     "justNow": "just now",

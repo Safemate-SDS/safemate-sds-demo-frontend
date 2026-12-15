@@ -533,7 +533,8 @@
     "signedIn": "បានចូលគម្រោងធម្មតា",
     "signedOut": "បានចាកចេញទៅរបៀបភ្ញៀវ",
     "telegramCopied": "បានចម្លង @SafeMateScamDetectionBot",
-    "appComingSoon": "កម្មវិធីទូរសព្ទនឹងមកដល់ឆាប់ៗនេះ"
+    "appComingSoon": "កម្មវិធីទូរសព្ទនឹងមកដល់ឆាប់ៗនេះ",
+    "profileUpdated": "បានធ្វើបច្ចុប្បន្នភាពប្រវត្តិរូប"
   },
   "quota": {
     "guestTag": "ភ្ញៀវ · ១ ដងតាមប្រភេទ",
@@ -619,6 +620,23 @@
       "iosBtn": "ទាញយកសម្រាប់ iOS",
       "comingSoonBadge": "ឆាប់ៗនេះ"
     }
+  },
+  "profile": {
+    "title": "ព័ត៌មានប្រវត្តិរូប",
+    "subtitle": "ព័ត៌មានគណនី SafeMate ដែលបានចុះឈ្មោះ និងកូតាប្រចាំថ្ងៃរបស់អ្នក។",
+    "nameLabel": "ឈ្មោះពេញ",
+    "emailLabel": "អាសយដ្ឋានអ៊ីមែល",
+    "planLabel": "គម្រោងបច្ចុប្បន្ន",
+    "memberSinceLabel": "សមាជិកចាប់ពី",
+    "accountStatusLabel": "ស្ថានភាពគណនី",
+    "activeStatus": "បានចុះឈ្មោះ · កំពុងដំណើរការ",
+    "editName": "កែសម្រួល",
+    "saveName": "រក្សាទុក",
+    "cancelEdit": "បោះបង់",
+    "nameEmptyError": "សូមបញ្ចូលឈ្មោះ។",
+    "quotaTitle": "កូតាគម្រោងធម្មតាដែលនៅសល់ថ្ងៃនេះ",
+    "viewPlans": "គម្រោង និងកូតាប្រចាំថ្ងៃ",
+    "signOut": "ចាកចេញ"
   },
   "time": {
     "justNow": "ទើបតែឥឡូវ",

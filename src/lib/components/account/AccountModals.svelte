@@ -2,20 +2,25 @@
   import { browser } from "$app/env";
   import {
     Bot,
+    Calendar,
     Check,
     Copy,
     Crown,
     Download,
     ExternalLink,
     Lock,
+    LogOut,
+    Mail,
+    Pencil,
     Send,
     ShieldCheck,
     Smartphone,
     UserPlus,
+    UserRound,
     X,
   } from "@lucide/svelte";
   import type { InputKind } from "#lib/api";
-  import { t } from "#lib/i18n/index.svelte.ts";
+  import { i18n, t } from "#lib/i18n/index.svelte.ts";
   import { appState } from "#lib/state/app.svelte.ts";
   import { authStore } from "#lib/state/auth.svelte.ts";
 
@@ -25,6 +30,9 @@
   let emailInput = $state("");
   let passwordInput = $state("");
   let formError = $state("");
+  let editingName = $state(false);
+  let profileNameInput = $state("");
+  let profileNameError = $state("");
   let dialogEl = $state<HTMLDivElement | null>(null);
   let lastFocused: HTMLElement | null = null;
 
@@ -41,6 +49,8 @@
     if (modalOpen) {
       lastFocused = document.activeElement as HTMLElement | null;
       formError = "";
+      editingName = false;
+      profileNameError = "";
       setTimeout(() => {
         const firstFocusable = dialogEl?.querySelector<HTMLElement>(
           "input:not(:disabled), button:not(:disabled), a[href]",
@@ -92,6 +102,41 @@
       // Clipboard may be unavailable in restricted contexts.
     }
     appState.toast(t("toast.telegramCopied"));
+  }
+
+  function formatMemberSince(iso: string): string {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return iso;
+    return new Intl.DateTimeFormat(i18n.language === "km" ? "km-KH" : "en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    }).format(date);
+  }
+
+  function startEditName() {
+    if (!authStore.user) return;
+    profileNameInput = authStore.user.name;
+    profileNameError = "";
+    editingName = true;
+  }
+
+  function cancelEditName() {
+    editingName = false;
+    profileNameError = "";
+  }
+
+  function saveProfileName(event: SubmitEvent) {
+    event.preventDefault();
+    const trimmed = profileNameInput.trim();
+    if (!trimmed) {
+      profileNameError = t("profile.nameEmptyError");
+      return;
+    }
+    authStore.updateProfile({ name: trimmed });
+    editingName = false;
+    profileNameError = "";
+    appState.toast(t("toast.profileUpdated"));
   }
 </script>
 
@@ -377,6 +422,130 @@
               <Download size={15} /> {t("channels.download.iosBtn")}
             </button>
           </article>
+        </div>
+      {:else if authStore.activeModal === "profile" && authStore.user}
+        <div class="modal-head profile-modal-head">
+          <span class="profile-avatar-lg" aria-hidden="true">
+            {authStore.user.name.slice(0, 1).toUpperCase()}
+          </span>
+          <h2 id="account-modal-title">{authStore.user.name}</h2>
+          <p>{authStore.user.email}</p>
+          <span class="plan-pill normal">{t("nav.normalPlan")}</span>
+        </div>
+
+        <div class="profile-details-card">
+          <div class="profile-detail-row">
+            <div class="profile-detail-label">
+              <UserRound size={15} />
+              <span>{t("profile.nameLabel")}</span>
+            </div>
+            {#if editingName}
+              <form class="profile-edit-form" onsubmit={saveProfileName}>
+                <input
+                  type="text"
+                  bind:value={profileNameInput}
+                  placeholder={t("auth.namePlaceholder")}
+                  aria-label={t("profile.nameLabel")}
+                />
+                <div class="profile-edit-actions">
+                  <button type="submit" class="button primary profile-mini-btn">
+                    <Check size={14} /> {t("profile.saveName")}
+                  </button>
+                  <button
+                    type="button"
+                    class="button secondary profile-mini-btn"
+                    onclick={cancelEditName}
+                  >
+                    {t("profile.cancelEdit")}
+                  </button>
+                </div>
+                {#if profileNameError}
+                  <p class="form-error-note">{profileNameError}</p>
+                {/if}
+              </form>
+            {:else}
+              <div class="profile-detail-value">
+                <strong>{authStore.user.name}</strong>
+                <button type="button" class="profile-inline-edit-btn" onclick={startEditName}>
+                  <Pencil size={13} /> {t("profile.editName")}
+                </button>
+              </div>
+            {/if}
+          </div>
+
+          <div class="profile-detail-row">
+            <div class="profile-detail-label">
+              <Mail size={15} />
+              <span>{t("profile.emailLabel")}</span>
+            </div>
+            <div class="profile-detail-value">
+              <strong>{authStore.user.email}</strong>
+            </div>
+          </div>
+
+          <div class="profile-detail-row">
+            <div class="profile-detail-label">
+              <Crown size={15} />
+              <span>{t("profile.planLabel")}</span>
+            </div>
+            <div class="profile-detail-value">
+              <strong>{t("plans.normal.name")}</strong>
+              <span class="plan-pill active">{t("plans.activeBadge")}</span>
+            </div>
+          </div>
+
+          <div class="profile-detail-row">
+            <div class="profile-detail-label">
+              <ShieldCheck size={15} />
+              <span>{t("profile.accountStatusLabel")}</span>
+            </div>
+            <div class="profile-detail-value">
+              <strong>{t("profile.activeStatus")}</strong>
+            </div>
+          </div>
+
+          <div class="profile-detail-row">
+            <div class="profile-detail-label">
+              <Calendar size={15} />
+              <span>{t("profile.memberSinceLabel")}</span>
+            </div>
+            <div class="profile-detail-value">
+              <strong>{formatMemberSince(authStore.user.createdAt)}</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="quota-overview-box">
+          <span class="quota-overview-label">{t("profile.quotaTitle")}</span>
+          <div class="quota-overview-grid">
+            {#each kinds as kind (kind)}
+              <div class="quota-stat-pill">
+                <span>{kindLabel(kind)}</span>
+                <strong>{authStore.getRemaining(kind)} / {authStore.getLimit(kind)}</strong>
+              </div>
+            {/each}
+          </div>
+        </div>
+
+        <div class="profile-modal-actions">
+          <button
+            type="button"
+            class="button secondary"
+            onclick={() => authStore.openPlansModal()}
+          >
+            <Crown size={15} /> {t("profile.viewPlans")}
+          </button>
+          <button
+            type="button"
+            class="button secondary profile-signout-btn"
+            onclick={() => {
+              authStore.logout();
+              authStore.closeModal();
+              appState.toast(t("toast.signedOut"));
+            }}
+          >
+            <LogOut size={15} /> {t("profile.signOut")}
+          </button>
         </div>
       {/if}
     </div>

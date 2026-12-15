@@ -2,7 +2,7 @@ import { browser } from "$app/env";
 import type { InputKind } from "#lib/api";
 
 export type PlanId = "guest" | "normal";
-export type ActiveModal = "auth" | "plans" | "telegram" | "download" | null;
+export type ActiveModal = "auth" | "plans" | "telegram" | "download" | "profile" | null;
 export type AuthMode = "register" | "login";
 
 export interface UserAccount {
@@ -241,6 +241,27 @@ class AuthStore {
   openDownloadModal() {
     this.limitReachedKind = null;
     this.activeModal = "download";
+  }
+
+  openProfileModal() {
+    if (!this.user) {
+      this.openAuthModal("register");
+      return;
+    }
+    this.limitReachedKind = null;
+    this.activeModal = "profile";
+  }
+
+  updateProfile(input: { name: string }): UserAccount | null {
+    if (!this.user) return null;
+    const trimmed = input.name.trim();
+    if (!trimmed) return this.user;
+    this.user = {
+      ...this.user,
+      name: trimmed,
+    };
+    this.persist();
+    return this.user;
   }
 
   closeModal() {
